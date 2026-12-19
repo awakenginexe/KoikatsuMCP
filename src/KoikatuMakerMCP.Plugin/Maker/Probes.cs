@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using BepInEx.Bootstrap;
 using ChaCustom;
 using UnityEngine;
@@ -155,11 +157,36 @@ namespace KoikatuMakerMCP.Maker
                 { "faceLayer", cc.rendFace != null ? (object)cc.rendFace.gameObject.layer : null },
                 { "boundsCenter", CameraRig.Vec(b.center) },
                 { "boundsSize", CameraRig.Vec(b.size) },
-                { "entryCharacters", mc != null && mc.listEntryChara != null ? (object)mc.listEntryChara.Count : null },
+                { "entryCharacters", EntryCharacterCount(mc) },
                 { "coordinateType", cc.fileStatus.coordinateType },
                 { "makeupOverride", cc.nowCoordinate != null ? (object)cc.nowCoordinate.enableMakeup : null },
             };
             return d;
+        }
+
+        // Game builds differ: some expose the registered characters as listEntryChara, others as dictEntryChara.
+        // Look both up at runtime so the plugin compiles and runs against either.
+        private static readonly string[] EntryCharaMembers = { "listEntryChara", "dictEntryChara" };
+
+        private static object EntryCharacterCount(Manager.Character mc)
+        {
+            if (mc == null) return null;
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            Type t = mc.GetType();
+            foreach (string name in EntryCharaMembers)
+            {
+                PropertyInfo p = t.GetProperty(name, flags);
+                object value = p != null && p.GetIndexParameters().Length == 0 ? p.GetValue(mc, null) : null;
+                if (p == null)
+                {
+                    FieldInfo f = t.GetField(name, flags);
+                    if (f == null) continue;
+                    value = f.GetValue(mc);
+                }
+                ICollection c = value as ICollection;
+                return c != null ? (object)c.Count : null;
+            }
+            return null;
         }
 
         private static object SliderUnlocker()
