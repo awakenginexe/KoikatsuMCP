@@ -1,0 +1,494 @@
+{
+ "module": "acctex",
+ "steps": [
+  {
+   "name": "01_apply_straw_hat",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "vanilla:6",
+    "slot": 3,
+    "category": "acc_head"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied in slot 3"
+  },
+  {
+   "name": "02_targets_acc3",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "acc:3"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "lists the hat textures, baseSize, mechanism MaterialEditor"
+  },
+  {
+   "name": "03_export_original",
+   "cmd": "texture.export",
+   "args": {
+    "target": "acc:3",
+    "kind": "original"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "png written; original, no edits"
+  },
+  {
+   "name": "04_sample_base_size",
+   "cmd": "texture.sample",
+   "args": {
+    "file": "acc-hat",
+    "target": "acc:3",
+    "pattern": "stripes",
+    "color": "#20ff80",
+    "alpha": 255,
+    "overwrite": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "size = target baseSize"
+  },
+  {
+   "name": "05_sample_no_overwrite_refused",
+   "cmd": "texture.sample",
+   "args": {
+    "file": "acc-hat",
+    "target": "acc:3"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "ERR: refuses to replace an existing file"
+  },
+  {
+   "name": "06_shot_before",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:head"
+    ],
+    "width": 512,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "hat in original colour"
+  },
+  {
+   "name": "07_import_acc3",
+   "cmd": "texture.import",
+   "args": {
+    "target": "acc:3",
+    "file": "imports/acc-hat.png"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied, mechanism MaterialEditor"
+  },
+  {
+   "name": "08_shot_after",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:head"
+    ],
+    "width": 512,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "hat shows green stripes"
+  },
+  {
+   "name": "09_undo_import",
+   "cmd": "texture.undo",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "undone the import"
+  },
+  {
+   "name": "10_targets_after_undo",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "acc:3"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "no row has edited:true after the undo"
+  },
+  {
+   "name": "11_redo_import",
+   "cmd": "texture.import",
+   "args": {
+    "target": "acc:3",
+    "file": "imports/acc-hat.png"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied again"
+  },
+  {
+   "name": "12_save_card",
+   "cmd": "card.save",
+   "args": {
+    "path": "cards/acc-textures.png",
+    "overwrite": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "saved"
+  },
+  {
+   "name": "13_restore_acc3",
+   "cmd": "texture.restore",
+   "args": {
+    "target": "acc:3"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "original texture back"
+  },
+  {
+   "name": "14_shot_restored",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:head"
+    ],
+    "width": 512,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "hat original again"
+  },
+  {
+   "name": "15_load_card",
+   "cmd": "card.load",
+   "args": {
+    "path": "cards/acc-textures.png"
+   },
+   "timeout": 120,
+   "images": false,
+   "expect": "loaded; undo history cleared"
+  },
+  {
+   "name": "16_targets_after_load",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "acc:3"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "MainTex row has edited:true after load"
+  },
+  {
+   "name": "17_shot_after_load",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:head"
+    ],
+    "width": 512,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "green stripes back on the hat"
+  },
+  {
+   "name": "18_restore_cleanup",
+   "cmd": "texture.restore",
+   "args": {
+    "target": "acc:3"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "original again"
+  },
+  {
+   "name": "19_targets_cleaned",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "acc:3"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "no replacement"
+  },
+  {
+   "name": "20_apply_glasses",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "vanilla:3",
+    "slot": 4,
+    "category": "acc_face"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied in slot 4"
+  },
+  {
+   "name": "21_targets_acc4",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "acc:4"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "glasses textures"
+  },
+  {
+   "name": "22_sample_glasses",
+   "cmd": "texture.sample",
+   "args": {
+    "file": "acc-glasses",
+    "width": 512,
+    "height": 512,
+    "pattern": "checker",
+    "color": "#ff2080",
+    "alpha": 255,
+    "overwrite": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "written 512x512 (the glasses have no MainTex picture, so the size is passed)"
+  },
+  {
+   "name": "23_import_glasses_default_refused",
+   "cmd": "texture.import",
+   "args": {
+    "target": "acc:4",
+    "file": "imports/acc-glasses.png"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "ERR: no MainTex picture to replace; lists the pictures it uses and says to pass texture/material"
+  },
+  {
+   "name": "23b_import_glasses_colormask",
+   "cmd": "texture.import",
+   "args": {
+    "target": "acc:4",
+    "file": "imports/acc-glasses.png",
+    "texture": "ColorMask",
+    "material": "acs_m_megane04"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied (replaces the colour mask picture of the frame)"
+  },
+  {
+   "name": "24_shot_glasses",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 512,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "glasses checker"
+  },
+  {
+   "name": "25_restore_glasses",
+   "cmd": "texture.restore",
+   "args": {
+    "target": "acc:4"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "original"
+  },
+  {
+   "name": "30_apply_slot20",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "com3d2.hair:32030",
+    "slot": 20,
+    "category": "acc_head"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "slot 20 (MoreAccessories)"
+  },
+  {
+   "name": "31_targets_acc20",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "acc:20"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "textures of slot 20"
+  },
+  {
+   "name": "32_sample_slot20",
+   "cmd": "texture.sample",
+   "args": {
+    "file": "acc-slot20",
+    "width": 1024,
+    "height": 1024,
+    "pattern": "stripes",
+    "color": "#2080ff",
+    "alpha": 255,
+    "overwrite": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "base size"
+  },
+  {
+   "name": "33_import_slot20",
+   "cmd": "texture.import",
+   "args": {
+    "target": "acc:20",
+    "file": "imports/acc-slot20.png",
+    "texture": "ColorMask"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied (hair-type accessory: ColorMask)"
+  },
+  {
+   "name": "34_shot_slot20",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:head"
+    ],
+    "width": 512,
+    "height": 512,
+    "look": "neutral"
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "blue stripes on the slot-20 accessory"
+  },
+  {
+   "name": "35_save_slot20",
+   "cmd": "card.save",
+   "args": {
+    "path": "cards/acc-textures20.png",
+    "overwrite": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "saved"
+  },
+  {
+   "name": "36_load_slot20",
+   "cmd": "card.load",
+   "args": {
+    "path": "cards/acc-textures20.png"
+   },
+   "timeout": 120,
+   "images": false,
+   "expect": "loaded"
+  },
+  {
+   "name": "37_targets_slot20_after_load",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "acc:20"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "ColorMask row has edited:true after load"
+  },
+  {
+   "name": "38_restore_slot20",
+   "cmd": "texture.restore",
+   "args": {
+    "target": "acc:20"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "original"
+  },
+  {
+   "name": "40_empty_slot",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "acc:9"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "ERR clear message: slot 9 empty"
+  },
+  {
+   "name": "41_bad_slot",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "acc:abc"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "ERR bad target with hint"
+  },
+  {
+   "name": "42_import_missing_file",
+   "cmd": "texture.import",
+   "args": {
+    "target": "acc:3",
+    "file": "imports/does-not-exist.png"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "ERR file not found"
+  },
+  {
+   "name": "43_import_path_escape",
+   "cmd": "texture.import",
+   "args": {
+    "target": "acc:3",
+    "file": "../../evil.png"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "ERR path refused"
+  },
+  {
+   "name": "53_clear_slot3",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "none",
+    "slot": 3
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "slot cleared"
+  },
+  {
+   "name": "54_clear_slot4",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "none",
+    "slot": 4
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "slot cleared"
+  },
+  {
+   "name": "59_clear_slot20",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "none",
+    "slot": 20
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "slot cleared"
+  }
+ ]
+}

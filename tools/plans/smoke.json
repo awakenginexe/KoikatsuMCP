@@ -1,0 +1,1 @@
+{"module":"smoke","steps":[{"name":"01_status","cmd":"maker.status","args":{},"timeout":60,"images":false,"expect":"ready=true"}]}

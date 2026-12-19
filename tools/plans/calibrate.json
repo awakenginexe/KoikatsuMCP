@@ -1,0 +1,1010 @@
+{
+ "module": "calibrate",
+ "steps": [
+  {
+   "name": "01_status",
+   "cmd": "maker.status",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "ready=true"
+  },
+  {
+   "name": "10_face",
+   "cmd": "probe.shape_motion",
+   "args": {
+    "scope": "face",
+    "values": [
+     0,
+     0.5,
+     1
+    ],
+    "limit": 60
+   },
+   "timeout": 600,
+   "images": false,
+   "expect": "measured motion per index"
+  },
+  {
+   "name": "11_body",
+   "cmd": "probe.shape_motion",
+   "args": {
+    "scope": "body",
+    "values": [
+     0,
+     0.5,
+     1
+    ],
+    "limit": 60
+   },
+   "timeout": 600,
+   "images": false,
+   "expect": "measured motion per index"
+  },
+  {
+   "name": "12_face_repeat",
+   "cmd": "probe.shape_motion",
+   "args": {
+    "scope": "face",
+    "indices": [
+     1,
+     23,
+     24,
+     25,
+     26,
+     41
+    ],
+    "values": [
+     0,
+     0.5,
+     1
+    ],
+    "limit": 60
+   },
+   "timeout": 120,
+   "images": false,
+   "expect": "same numbers as 10_face for these rows (repeatability within one state)"
+  },
+  {
+   "name": "20_face",
+   "cmd": "probe.shape_motion",
+   "args": {
+    "scope": "face",
+    "values": [
+     -1,
+     0,
+     1,
+     2
+    ],
+    "limit": 60
+   },
+   "timeout": 600,
+   "images": false,
+   "expect": "measured motion per index"
+  },
+  {
+   "name": "21_body",
+   "cmd": "probe.shape_motion",
+   "args": {
+    "scope": "body",
+    "values": [
+     -1,
+     0,
+     1,
+     2
+    ],
+    "limit": 60
+   },
+   "timeout": 600,
+   "images": false,
+   "expect": "measured motion per index"
+  },
+  {
+   "name": "29_brows_visible",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.in_front": 2
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "brows drawn through the hair so the shots show them"
+  },
+  {
+   "name": "30_height_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.height": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "31_height_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "brow at value 0"
+  },
+  {
+   "name": "32_height_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.height": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "32_height_1_shotb",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "brow at value 1"
+  },
+  {
+   "name": "32_height_resetc",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.brow.height"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again"
+  },
+  {
+   "name": "33_x_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.x": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "34_x_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "brow at value 0"
+  },
+  {
+   "name": "35_x_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.x": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "35_x_1_shotb",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "brow at value 1"
+  },
+  {
+   "name": "35_x_resetc",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.brow.x"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again"
+  },
+  {
+   "name": "36_angle_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.angle": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "37_angle_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "brow at value 0"
+  },
+  {
+   "name": "38_angle_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.angle": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "38_angle_1_shotb",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "brow at value 1"
+  },
+  {
+   "name": "38_angle_resetc",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.brow.angle"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again"
+  },
+  {
+   "name": "39_inner_angle_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.inner_angle": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "40_inner_angle_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "brow at value 0"
+  },
+  {
+   "name": "41_inner_angle_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.inner_angle": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "41_inner_angle_1_shotb",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "brow at value 1"
+  },
+  {
+   "name": "41_inner_angle_resetc",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.brow.inner_angle"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again"
+  },
+  {
+   "name": "42_outer_angle_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.outer_angle": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "43_outer_angle_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "brow at value 0"
+  },
+  {
+   "name": "44_outer_angle_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.outer_angle": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "44_outer_angle_1_shotb",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "brow at value 1"
+  },
+  {
+   "name": "44_outer_angle_resetc",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.brow.outer_angle"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again"
+  },
+  {
+   "name": "45_brows_default",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.brow.in_front"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again"
+  },
+  {
+   "name": "46_tilt_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.tilt": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "46_tilt_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "eyes at value 0"
+  },
+  {
+   "name": "46_tilt_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.tilt": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "46_tilt_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "eyes at value 1"
+  },
+  {
+   "name": "46_tilt_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.eye.tilt"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again"
+  },
+  {
+   "name": "46_outer_corner_y_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.outer_corner_y": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "46_outer_corner_y_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "eyes at value 0"
+  },
+  {
+   "name": "46_outer_corner_y_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.outer_corner_y": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "46_outer_corner_y_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "eyes at value 1"
+  },
+  {
+   "name": "46_outer_corner_y_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.eye.outer_corner_y"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again"
+  },
+  {
+   "name": "46_upper_lid_2_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.upper_lid_2": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "46_upper_lid_2_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "eyes at value 0"
+  },
+  {
+   "name": "46_upper_lid_2_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.upper_lid_2": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "46_upper_lid_2_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "eyes at value 1"
+  },
+  {
+   "name": "46_upper_lid_2_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.eye.upper_lid_2"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again"
+  },
+  {
+   "name": "50_pitch_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.breast.pitch": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0",
+   "sex": "female"
+  },
+  {
+   "name": "50_pitch_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:upper",
+     "left:upper"
+    ],
+    "layout": "grid",
+    "width": 768,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "body.breast.pitch at value 0",
+   "sex": "female"
+  },
+  {
+   "name": "50_pitch_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.breast.pitch": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1",
+   "sex": "female"
+  },
+  {
+   "name": "50_pitch_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:upper",
+     "left:upper"
+    ],
+    "layout": "grid",
+    "width": 768,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "body.breast.pitch at value 1",
+   "sex": "female"
+  },
+  {
+   "name": "50_pitch_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "body.breast.pitch"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again",
+   "sex": "female"
+  },
+  {
+   "name": "50_sharp_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.breast.sharpness": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0",
+   "sex": "female"
+  },
+  {
+   "name": "50_sharp_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:upper",
+     "left:upper"
+    ],
+    "layout": "grid",
+    "width": 768,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "body.breast.sharpness at value 0",
+   "sex": "female"
+  },
+  {
+   "name": "50_sharp_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.breast.sharpness": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1",
+   "sex": "female"
+  },
+  {
+   "name": "50_sharp_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:upper",
+     "left:upper"
+    ],
+    "layout": "grid",
+    "width": 768,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "body.breast.sharpness at value 1",
+   "sex": "female"
+  },
+  {
+   "name": "50_sharp_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "body.breast.sharpness"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again",
+   "sex": "female"
+  },
+  {
+   "name": "50_form_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.breast.form": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0",
+   "sex": "female"
+  },
+  {
+   "name": "50_form_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:upper",
+     "left:upper"
+    ],
+    "layout": "grid",
+    "width": 768,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "body.breast.form at value 0",
+   "sex": "female"
+  },
+  {
+   "name": "50_form_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.breast.form": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1",
+   "sex": "female"
+  },
+  {
+   "name": "50_form_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:upper",
+     "left:upper"
+    ],
+    "layout": "grid",
+    "width": 768,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "body.breast.form at value 1",
+   "sex": "female"
+  },
+  {
+   "name": "50_form_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "body.breast.form"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again",
+   "sex": "female"
+  },
+  {
+   "name": "50_spread_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.breast.spread_angle": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0",
+   "sex": "female"
+  },
+  {
+   "name": "50_spread_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:upper",
+     "left:upper"
+    ],
+    "layout": "grid",
+    "width": 768,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "body.breast.spread_angle at value 0",
+   "sex": "female"
+  },
+  {
+   "name": "50_spread_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.breast.spread_angle": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1",
+   "sex": "female"
+  },
+  {
+   "name": "50_spread_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:upper",
+     "left:upper"
+    ],
+    "layout": "grid",
+    "width": 768,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "body.breast.spread_angle at value 1",
+   "sex": "female"
+  },
+  {
+   "name": "50_spread_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "body.breast.spread_angle"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again",
+   "sex": "female"
+  },
+  {
+   "name": "50_buttlift_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.hip.butt_lift": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0",
+   "sex": "female"
+  },
+  {
+   "name": "50_buttlift_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "left:full"
+    ],
+    "width": 512,
+    "height": 683
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "body.hip.butt_lift at value 0",
+   "sex": "female"
+  },
+  {
+   "name": "50_buttlift_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.hip.butt_lift": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1",
+   "sex": "female"
+  },
+  {
+   "name": "50_buttlift_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "left:full"
+    ],
+    "width": 512,
+    "height": 683
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "body.hip.butt_lift at value 1",
+   "sex": "female"
+  },
+  {
+   "name": "50_buttlift_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "body.hip.butt_lift"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default again",
+   "sex": "female"
+  },
+  {
+   "name": "99_log",
+   "cmd": "sys.log",
+   "args": {
+    "tail": 80
+   },
+   "timeout": 30,
+   "images": false,
+   "expect": "log tail"
+  }
+ ]
+}

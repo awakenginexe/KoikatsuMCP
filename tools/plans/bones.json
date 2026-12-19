@@ -1,0 +1,788 @@
+{
+  "module": "bones",
+  "steps": [
+    {
+      "name": "status",
+      "cmd": "bone.status",
+      "args": {},
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "abmx.installed",
+          "makerReady"
+        ],
+        "note": "abmx.installed must be true for the rest of the plan"
+      }
+    },
+    {
+      "name": "catalog-search",
+      "cmd": "bone.list",
+      "args": {
+        "query": "thigh",
+        "limit": 10
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "bones",
+          "total"
+        ]
+      }
+    },
+    {
+      "name": "catalog-group",
+      "cmd": "bone.list",
+      "args": {
+        "group": "face",
+        "limit": 5
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "bones"
+        ]
+      }
+    },
+    {
+      "name": "empty-history",
+      "cmd": "history.list",
+      "args": {},
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "count"
+        ]
+      }
+    },
+    {
+      "name": "modified-before",
+      "cmd": "bone.get",
+      "args": {},
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "bones"
+        ],
+        "note": "record which bones are already modified; the plan assumes a fresh default character"
+      }
+    },
+    {
+      "name": "before-front",
+      "cmd": "capture.shot",
+      "args": {
+        "views": [
+          "front"
+        ],
+        "width": 512,
+        "height": 768
+      },
+      "timeout": 60,
+      "images": true,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "before-thigh",
+      "cmd": "capture.shot",
+      "args": {
+        "views": [
+          {
+            "view": "front",
+            "focus": "full",
+            "yaw": 35
+          }
+        ],
+        "width": 512,
+        "height": 768
+      },
+      "timeout": 60,
+      "images": true,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "set-thighs-absolute",
+      "cmd": "bone.set",
+      "args": {
+        "bones": {
+          "cf_s_thigh01_LR": {
+            "scale": [
+              1.25,
+              1,
+              1.25
+            ]
+          },
+          "cf_n_height": {
+            "scale": 0.97
+          }
+        }
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "bones",
+          "warnings"
+        ],
+        "equals": {
+          "applied": 3,
+          "coordinate": "all"
+        }
+      }
+    },
+    {
+      "name": "after-front",
+      "cmd": "capture.shot",
+      "args": {
+        "views": [
+          "front"
+        ],
+        "width": 512,
+        "height": 768
+      },
+      "timeout": 60,
+      "images": true,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "after-thigh",
+      "cmd": "capture.shot",
+      "args": {
+        "views": [
+          {
+            "view": "front",
+            "focus": "full",
+            "yaw": 35
+          }
+        ],
+        "width": 512,
+        "height": 768
+      },
+      "timeout": 60,
+      "images": true,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "get-after-set",
+      "cmd": "bone.get",
+      "args": {
+        "names": [
+          "cf_s_thigh01_LR",
+          "cf_n_height"
+        ]
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "equals": {
+          "count": 3
+        }
+      }
+    },
+    {
+      "name": "set-relative",
+      "cmd": "bone.set",
+      "args": {
+        "bones": {
+          "cf_s_thigh01_LR": {
+            "scale": [
+              1.1,
+              1,
+              1.1
+            ]
+          }
+        },
+        "relative": true
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "note": "x scale must read 1.375 (1.25*1.1); absolute would give 1.1"
+      }
+    },
+    {
+      "name": "get-after-relative",
+      "cmd": "bone.get",
+      "args": {
+        "names": [
+          "cf_s_thigh01_L"
+        ]
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "note": "scale x about 1.375"
+      }
+    },
+    {
+      "name": "set-current-outfit-only",
+      "cmd": "bone.set",
+      "args": {
+        "bones": {
+          "cf_d_bust01_LR": {
+            "scale": 1.15
+          }
+        },
+        "coordinate": "current"
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "equals": {
+          "coordinate": "current"
+        }
+      }
+    },
+    {
+      "name": "get-other-outfit",
+      "cmd": "bone.get",
+      "args": {
+        "names": [
+          "cf_d_bust01_L"
+        ],
+        "coordinate": 2
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "note": "modified:false on outfit 2 if the current outfit is not 2 (per-outfit split worked)"
+      }
+    },
+    {
+      "name": "invalid-typo",
+      "cmd": "bone.set",
+      "args": {
+        "bones": {
+          "cf_s_thigh1_L": {
+            "scale": 1.1
+          }
+        }
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": false,
+        "error": "BAD_ARGS",
+        "has": [
+          "data.suggestions"
+        ],
+        "note": "suggestions must include cf_s_thigh01_L"
+      }
+    },
+    {
+      "name": "invalid-range",
+      "cmd": "bone.set",
+      "args": {
+        "bones": {
+          "cf_s_thigh01_L": {
+            "scale": 9
+          }
+        }
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": false,
+        "error": "BAD_ARGS"
+      }
+    },
+    {
+      "name": "invalid-mixed-is-atomic",
+      "cmd": "bone.set",
+      "args": {
+        "bones": {
+          "cf_n_height": {
+            "scale": 0.9
+          },
+          "cf_s_thigh01_L": {
+            "scale": 9
+          }
+        }
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": false,
+        "error": "BAD_ARGS",
+        "note": "cf_n_height must NOT have changed: check with bone.get"
+      }
+    },
+    {
+      "name": "get-atomic-check",
+      "cmd": "bone.get",
+      "args": {
+        "names": [
+          "cf_n_height"
+        ]
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "note": "scale still 0.97"
+      }
+    },
+    {
+      "name": "history-list",
+      "cmd": "history.list",
+      "args": {},
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "entries"
+        ],
+        "note": "3 entries: set-thighs-absolute, set-relative, set-current-outfit-only; failed calls add none"
+      }
+    },
+    {
+      "name": "undo-one",
+      "cmd": "history.undo",
+      "args": {
+        "steps": 1
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "equals": {
+          "remaining": 2
+        }
+      }
+    },
+    {
+      "name": "undo-two",
+      "cmd": "history.undo",
+      "args": {
+        "steps": 2
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "equals": {
+          "remaining": 0
+        }
+      }
+    },
+    {
+      "name": "get-after-undo",
+      "cmd": "bone.get",
+      "args": {},
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "equals": {
+          "count": 0
+        },
+        "note": "back to the pre-plan state: no modified bones"
+      }
+    },
+    {
+      "name": "undo-when-empty",
+      "cmd": "history.undo",
+      "args": {},
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "after-undo-front",
+      "cmd": "capture.shot",
+      "args": {
+        "views": [
+          "front"
+        ],
+        "width": 512,
+        "height": 768
+      },
+      "timeout": 60,
+      "images": true,
+      "expect": {
+        "ok": true,
+        "note": "must look like before-front"
+      }
+    },
+    {
+      "name": "set-for-reset",
+      "cmd": "bone.set",
+      "args": {
+        "bones": {
+          "cf_s_thigh01_LR": {
+            "scale": 1.2
+          },
+          "cf_d_bust01_LR": {
+            "scale": 1.1
+          }
+        }
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "reset-group",
+      "cmd": "bone.reset",
+      "args": {
+        "group": "leg"
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "reset"
+        ],
+        "note": "thighs reset, bust still modified"
+      }
+    },
+    {
+      "name": "reset-all",
+      "cmd": "bone.reset",
+      "args": {
+        "all": true
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "reset"
+        ]
+      }
+    },
+    {
+      "name": "undo-reset-all",
+      "cmd": "history.undo",
+      "args": {
+        "steps": 2
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "note": "restores bust+thighs state from before the two resets"
+      }
+    },
+    {
+      "name": "set-for-save",
+      "cmd": "bone.set",
+      "args": {
+        "bones": {
+          "cf_s_thigh01_LR": {
+            "scale": [
+              1.3,
+              1,
+              1.3
+            ]
+          },
+          "cf_n_height": {
+            "scale": 0.96
+          }
+        }
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "save-card",
+      "cmd": "card.save",
+      "args": {
+        "path": "bones/roundtrip.png",
+        "overwrite": true
+      },
+      "timeout": 90,
+      "images": false,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "change-after-save",
+      "cmd": "bone.set",
+      "args": {
+        "bones": {
+          "cf_s_thigh01_LR": {
+            "scale": [
+              1.0,
+              1,
+              1.0
+            ]
+          },
+          "cf_n_height": {
+            "scale": 1.0
+          }
+        }
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "get-changed",
+      "cmd": "bone.get",
+      "args": {
+        "names": [
+          "cf_n_height"
+        ]
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "note": "scale 1 => modifier reads modified:false or default"
+      }
+    },
+    {
+      "name": "load-card",
+      "cmd": "card.load",
+      "args": {
+        "path": "bones/roundtrip.png"
+      },
+      "timeout": 120,
+      "images": false,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "get-after-load",
+      "cmd": "bone.get",
+      "args": {
+        "names": [
+          "cf_s_thigh01_LR",
+          "cf_n_height"
+        ]
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "note": "UNVERIFIED core claim: thigh x 1.3 and height 0.96 are back, proving ABMX data persisted through the card"
+      }
+    },
+    {
+      "name": "after-load-front",
+      "cmd": "capture.shot",
+      "args": {
+        "views": [
+          "front"
+        ],
+        "width": 512,
+        "height": 768
+      },
+      "timeout": 60,
+      "images": true,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "checkpoint-create",
+      "cmd": "checkpoint.create",
+      "args": {
+        "name": "plan-base",
+        "note": "bones plan baseline"
+      },
+      "timeout": 90,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "created",
+          "capacity",
+          "pruned"
+        ]
+      }
+    },
+    {
+      "name": "checkpoint-duplicate-name",
+      "cmd": "checkpoint.create",
+      "args": {
+        "name": "PLAN-BASE"
+      },
+      "timeout": 90,
+      "images": false,
+      "expect": {
+        "ok": false,
+        "error": "ALREADY_EXISTS"
+      }
+    },
+    {
+      "name": "modify-after-checkpoint",
+      "cmd": "bone.set",
+      "args": {
+        "bones": {
+          "cf_n_height": {
+            "scale": 0.8
+          },
+          "cf_d_bust01_LR": {
+            "scale": 1.5
+          }
+        }
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "checkpoint-list",
+      "cmd": "checkpoint.list",
+      "args": {},
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "checkpoints",
+          "limit"
+        ]
+      }
+    },
+    {
+      "name": "checkpoint-restore",
+      "cmd": "checkpoint.restore",
+      "args": {
+        "name": "plan-base"
+      },
+      "timeout": 120,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "equals": {
+          "verified": true,
+          "undoHistoryCleared": true
+        }
+      }
+    },
+    {
+      "name": "get-after-restore",
+      "cmd": "bone.get",
+      "args": {
+        "names": [
+          "cf_n_height",
+          "cf_d_bust01_LR"
+        ]
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "note": "height 0.96, bust unmodified"
+      }
+    },
+    {
+      "name": "undo-after-restore",
+      "cmd": "history.undo",
+      "args": {},
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "has": [
+          "message"
+        ],
+        "note": "history was cleared by the restore"
+      }
+    },
+    {
+      "name": "restore-unknown",
+      "cmd": "checkpoint.restore",
+      "args": {
+        "name": "nope"
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": false,
+        "error": "NOT_FOUND"
+      }
+    },
+    {
+      "name": "restore-needs-selector",
+      "cmd": "checkpoint.restore",
+      "args": {},
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": false,
+        "error": "BAD_ARGS"
+      }
+    },
+    {
+      "name": "checkpoint-delete",
+      "cmd": "checkpoint.delete",
+      "args": {
+        "name": "plan-base"
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true,
+        "equals": {
+          "fileDeleted": true
+        }
+      }
+    },
+    {
+      "name": "checkpoint-list-empty",
+      "cmd": "checkpoint.list",
+      "args": {},
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "name": "cleanup",
+      "cmd": "bone.reset",
+      "args": {
+        "all": true
+      },
+      "timeout": 30,
+      "images": false,
+      "expect": {
+        "ok": true
+      }
+    }
+  ]
+}

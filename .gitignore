@@ -1,0 +1,75 @@
+# Build output
+bin/
+obj/
+artifacts/
+testout/
+*.pdb
+*.mdb
+*.nupkg
+.vs/
+.idea/
+*.user
+*.suo
+__pycache__/
+*.pyc
+
+# Local configuration and secrets
+local.props
+.mcp.json
+.env
+.env.*
+*.token
+*.pfx
+*.p12
+*.key
+*.pem
+appsettings.Development.json
+endpoint.json
+
+# Runtime logs and temporary files
+*.log
+logs/
+*.tmp
+*.bak
+~$*
+Thumbs.db
+.DS_Store
+
+# Proprietary or third-party material: never commit
+_decomp/
+_upstream/
+_scratch/
+*.dll
+*.exe
+*.zipmod
+*.unity3d
+abdata/
+mods/
+BepInEx/
+UserData/
+
+# Character cards, screenshots and personal test data
+workspace/
+fixtures/
+*.kkcard.png
+*.png
+*.jpg
+*.jpeg
+
+# Editor and assistant workspaces
+.vscode/
+.cursor/
+.claude/
+.codex/
+.gemini/
+.aider*
+.continue/
+.windsurf/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+notes/
+
+# Source folders named Workspace are code, not the user workspace
+!src/KoikatuMakerMCP.Plugin/Maker/Workspace/
+!tests/KoikatuMakerMCP.Tests/Workspace/

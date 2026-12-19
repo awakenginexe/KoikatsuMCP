@@ -1,0 +1,353 @@
+{
+ "module": "uisync",
+ "steps": [
+  {
+   "name": "01_status",
+   "cmd": "maker.status",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "ready=true"
+  },
+  {
+   "name": "02_ui_baseline",
+   "cmd": "probe.ui",
+   "args": {
+    "abmx": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "fresh Maker: shape_panels>=2, before_refresh.stale=0"
+  },
+  {
+   "name": "03_ai_sets_values",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.head.width": 0.8,
+     "face.eye.width": 0.3,
+     "body.overall.height": 0.2,
+     "body.skin.color": "#C08060",
+     "face.iris_l.color": "#3A7BD5",
+     "face.makeup.lip_color": "#C02050CC"
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "changed=6"
+  },
+  {
+   "name": "04_ui_after_ai_set",
+   "cmd": "probe.ui",
+   "args": {
+    "refresh": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "before_refresh.stale=0 (chara.set already refreshed), after_refresh.stale=0, registry_changed_by_refresh=[]"
+  },
+  {
+   "name": "05_detector_desync",
+   "cmd": "probe.ui",
+   "args": {
+    "desync": {
+     "part": "face",
+     "index": 0,
+     "value": 0.9
+    },
+    "refresh": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "after_desync.stale>=1 (detector works), after_refresh.stale=0, registry_changed_by_refresh=[] (refresh writes nothing back)"
+  },
+  {
+   "name": "06_user_drags_slider",
+   "cmd": "probe.ui",
+   "args": {
+    "touch": {
+     "part": "face",
+     "index": 0,
+     "value": 0.25
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "touch.card_value=0.25 and registry_changed lists only face.head.width"
+  },
+  {
+   "name": "07_ai_sets_other_key",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.height": 0.9
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "only eye.height changed"
+  },
+  {
+   "name": "08_user_value_survived",
+   "cmd": "chara.get",
+   "args": {
+    "keys": [
+     "face.head.width",
+     "face.eye.height",
+     "face.eye.width"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "head.width=0.25 (user), eye.height=0.9, eye.width=0.3"
+  },
+  {
+   "name": "09_undo_ai_edit",
+   "cmd": "history.undo",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "undone eye.height only; no notes"
+  },
+  {
+   "name": "10_user_value_survived_undo",
+   "cmd": "chara.get",
+   "args": {
+    "keys": [
+     "face.head.width",
+     "face.eye.height"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "head.width=0.25, eye.height back to previous"
+  },
+  {
+   "name": "11_ai_sets_same_key",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.head.width": 0.7
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "old=0.25 new=0.7"
+  },
+  {
+   "name": "12_user_changes_same_key",
+   "cmd": "probe.ui",
+   "args": {
+    "touch": {
+     "part": "face",
+     "index": 0,
+     "value": 0.4
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "card_value=0.4"
+  },
+  {
+   "name": "13_undo_conflict",
+   "cmd": "history.undo",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "undone[0].notes says face.head.width was changed after this edit"
+  },
+  {
+   "name": "14_user_value_kept",
+   "cmd": "chara.get",
+   "args": {
+    "keys": [
+     "face.head.width"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "0.4 (user value untouched by undo)"
+  },
+  {
+   "name": "15_user_drags_body_slider",
+   "cmd": "probe.ui",
+   "args": {
+    "touch": {
+     "part": "body",
+     "index": 0,
+     "value": 0.6
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "card_value=0.6, registry_changed only body.overall.height"
+  },
+  {
+   "name": "16_ui_after_checkpointless_save",
+   "cmd": "card.save",
+   "args": {
+    "path": "uisync/base.png",
+    "overwrite": true
+   },
+   "timeout": 90,
+   "images": false,
+   "expect": "saved"
+  },
+  {
+   "name": "17_get_after_save",
+   "cmd": "chara.get",
+   "args": {
+    "keys": [
+     "face.head.width",
+     "body.overall.height",
+     "face.eye.width"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "0.4, 0.6, 0.3 (save/refresh did not alter values)"
+  },
+  {
+   "name": "20_bone_set",
+   "cmd": "bone.set",
+   "args": {
+    "bones": {
+     "cf_s_thigh01_LR": {
+      "scale": [
+       1.25,
+       1,
+       1.25
+      ]
+     }
+    }
+   },
+   "timeout": 90,
+   "images": false,
+   "expect": "applied=1"
+  },
+  {
+   "name": "21_abmx_panels_follow",
+   "cmd": "probe.ui",
+   "args": {
+    "abmx": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "abmx_panels.stale=0, groups_with_modifier>=1 (ABMX sliders show the AI edit)"
+  },
+  {
+   "name": "22_get_bone",
+   "cmd": "bone.get",
+   "args": {
+    "names": [
+     "cf_s_thigh01_LR"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "scale 1.25,1,1.25"
+  },
+  {
+   "name": "22b_user_drags_abmx_slider",
+   "cmd": "probe.ui",
+   "args": {
+    "abmx_touch": {
+     "bone": "cf_s_thigh01_L",
+     "value": 1.4
+    },
+    "abmx": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "abmx_touch=ok"
+  },
+  {
+   "name": "22c_get_bone_after_user",
+   "cmd": "bone.get",
+   "args": {
+    "names": [
+     "cf_s_thigh01_L"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "_L scale changed by the slider drag (value 1.4)"
+  },
+  {
+   "name": "23_undo_bone",
+   "cmd": "history.undo",
+   "args": {},
+   "timeout": 90,
+   "images": false,
+   "expect": "undone bone.set"
+  },
+  {
+   "name": "24_abmx_panels_after_undo",
+   "cmd": "probe.ui",
+   "args": {
+    "abmx": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "abmx_panels.stale=0"
+  },
+  {
+   "name": "25_undo_dropped_on_card_load_prep",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.nose.position_y": 0.7
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "changed=1"
+  },
+  {
+   "name": "26_history_before_load",
+   "cmd": "history.list",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "count>=1"
+  },
+  {
+   "name": "27_card_load",
+   "cmd": "card.load",
+   "args": {
+    "path": "uisync/base.png"
+   },
+   "timeout": 120,
+   "images": false,
+   "expect": "loaded"
+  },
+  {
+   "name": "28_history_after_load",
+   "cmd": "history.list",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "count=0 (stack cleared by load)"
+  },
+  {
+   "name": "29_ui_after_load",
+   "cmd": "probe.ui",
+   "args": {
+    "abmx": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "stale=0 after load"
+  },
+  {
+   "name": "99_log",
+   "cmd": "sys.log",
+   "args": {
+    "tail": 120
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": ""
+  }
+ ]
+}

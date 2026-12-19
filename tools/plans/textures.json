@@ -1,0 +1,632 @@
+{
+ "module": "textures",
+ "steps": [
+  {
+   "name": "workspace layout",
+   "cmd": "workspace.info",
+   "args": {},
+   "timeout": 30,
+   "images": 0,
+   "expect": {
+    "workspace": "non-empty",
+    "folders.imports.path": "non-empty",
+    "next": "non-empty"
+   }
+  },
+  {
+   "name": "probe overlay mods",
+   "cmd": "texture.probe",
+   "args": {
+    "which": "overlays"
+   },
+   "timeout": 30,
+   "images": 0,
+   "expect": {
+    "ksox.installed": true,
+    "kcox.installed": true,
+    "ksox.controllerOnCharacter": true
+   }
+  },
+  {
+   "name": "probe MaterialEditor API",
+   "cmd": "texture.probe",
+   "args": {
+    "which": "me"
+   },
+   "timeout": 30,
+   "images": 0,
+   "expect": {
+    "installed": true,
+    "controllerType": true
+   }
+  },
+  {
+   "name": "probe mesh readability and texture formats",
+   "cmd": "texture.probe",
+   "args": {
+    "which": "readable"
+   },
+   "timeout": 60,
+   "images": 0,
+   "expect": {
+    "targets": "non-empty"
+   }
+  },
+  {
+   "name": "probe export colour space",
+   "cmd": "texture.probe",
+   "args": {
+    "which": "colorspace"
+   },
+   "timeout": 30,
+   "images": 0,
+   "expect": {
+    "exportedAsColor": "non-empty"
+   }
+  },
+  {
+   "name": "list targets",
+   "cmd": "texture.targets",
+   "args": {},
+   "timeout": 60,
+   "images": 0,
+   "expect": {
+    "targets": "non-empty",
+    "integrations.ksox": "non-empty"
+   }
+  },
+  {
+   "name": "face detail",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "face"
+   },
+   "timeout": 60,
+   "images": 0,
+   "expect": {
+    "targets": "non-empty"
+   }
+  },
+  {
+   "name": "export original face",
+   "cmd": "texture.export",
+   "args": {
+    "target": "face",
+    "kind": "original"
+   },
+   "timeout": 60,
+   "images": 1,
+   "expect": {
+    "files": "non-empty"
+   }
+  },
+  {
+   "name": "export current clothes top",
+   "cmd": "texture.export",
+   "args": {
+    "target": "clothes_sub:b",
+    "kind": "current"
+   },
+   "timeout": 60,
+   "images": 1,
+   "expect": {
+    "files": "non-empty"
+   },
+   "sex": "female"
+  },
+  {
+   "name": "export current clothes top (male top)",
+   "cmd": "texture.export",
+   "args": {
+    "target": "clothes:top",
+    "kind": "current"
+   },
+   "timeout": 60,
+   "images": 1,
+   "expect": {
+    "files": "non-empty"
+   },
+   "sex": "male"
+  },
+  {
+   "name": "uv wireframe face",
+   "cmd": "uv.export",
+   "args": {
+    "target": "face",
+    "size": 1024
+   },
+   "timeout": 60,
+   "images": 1,
+   "expect": {
+    "files": "non-empty"
+   }
+  },
+  {
+   "name": "uv wireframe hair front (may be unreadable)",
+   "cmd": "uv.export",
+   "args": {
+    "target": "hair:front",
+    "size": 1024
+   },
+   "timeout": 60,
+   "images": 0,
+   "expect": {
+    "readableRenderers": "exists",
+    "unreadableRenderers": "exists"
+   }
+  },
+  {
+   "name": "material list",
+   "cmd": "material.list",
+   "args": {},
+   "timeout": 60,
+   "images": 0,
+   "expect": {
+    "targets": "non-empty"
+   }
+  },
+  {
+   "name": "material get body",
+   "cmd": "material.get",
+   "args": {
+    "target": "body"
+   },
+   "timeout": 60,
+   "images": 0,
+   "expect": {
+    "materials": "non-empty"
+   }
+  },
+  {
+   "name": "paint task create",
+   "cmd": "task.create",
+   "args": {
+    "title": "Plan test freckles",
+    "goal": "runtime plan",
+    "targets": [
+     "face"
+    ]
+   },
+   "timeout": 180,
+   "images": 1,
+   "expect": {
+    "task": "non-empty",
+    "folder": "non-empty"
+   }
+  },
+  {
+   "name": "task status before painting",
+   "cmd": "task.status",
+   "args": {},
+   "timeout": 30,
+   "images": 0,
+   "expect": {
+    "state": "awaiting_human"
+   },
+   "note": "Manual: use the task id returned by the 'paint task create' step."
+  },
+  {
+   "name": "before shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 768,
+    "height": 768
+   },
+   "timeout": 120,
+   "images": 1,
+   "expect": {}
+  },
+  {
+   "name": "write a sample picture at the face base size",
+   "cmd": "texture.sample",
+   "args": {
+    "file": "plan-face",
+    "target": "face",
+    "pattern": "stripes",
+    "color": "#ff2080",
+    "alpha": 200,
+    "overwrite": true
+   },
+   "timeout": 30,
+   "images": 0,
+   "expect": {
+    "file": "non-empty"
+   }
+  },
+  {
+   "name": "import FaceOver",
+   "cmd": "texture.import",
+   "args": {
+    "target": "face",
+    "file": "imports/plan-face.png"
+   },
+   "timeout": 180,
+   "images": 0,
+   "expect": {
+    "applied.pixelHash": "non-empty",
+    "undoable": true
+   }
+  },
+  {
+   "name": "after shot (stripes must be visible)",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 768,
+    "height": 768
+   },
+   "timeout": 120,
+   "images": 1,
+   "expect": {}
+  },
+  {
+   "name": "overlay list shows it",
+   "cmd": "overlay.list",
+   "args": {},
+   "timeout": 60,
+   "images": 0,
+   "expect": {
+    "overlays": "non-empty"
+   }
+  },
+  {
+   "name": "write a wrong-size sample",
+   "cmd": "texture.sample",
+   "args": {
+    "file": "plan-small",
+    "width": 100,
+    "height": 100,
+    "overwrite": true
+   },
+   "timeout": 30,
+   "images": 0,
+   "expect": {
+    "file": "non-empty"
+   }
+  },
+  {
+   "name": "wrong size is rejected",
+   "cmd": "texture.import",
+   "args": {
+    "target": "face",
+    "file": "imports/plan-small.png"
+   },
+   "timeout": 60,
+   "images": 0,
+   "expect": {
+    "error": "BAD_ARGS"
+   },
+   "note": "Must fail with a message naming both sizes and the resize=true hint; the character must not change."
+  },
+  {
+   "name": "undo import",
+   "cmd": "texture.undo",
+   "args": {},
+   "timeout": 60,
+   "images": 0,
+   "expect": {
+    "undone": "non-empty"
+   }
+  },
+  {
+   "name": "redo import (reapply)",
+   "cmd": "texture.import",
+   "args": {
+    "target": "face",
+    "file": "imports/plan-face.png"
+   },
+   "timeout": 180,
+   "images": 0,
+   "expect": {
+    "applied.pixelHash": "non-empty"
+   }
+  },
+  {
+   "name": "save card with overlay",
+   "cmd": "card.save",
+   "args": {
+    "path": "cards/textures-plan.png",
+    "overwrite": true
+   },
+   "timeout": 180,
+   "images": 0,
+   "expect": {}
+  },
+  {
+   "name": "round trip: clear live overlay",
+   "cmd": "texture.restore",
+   "args": {
+    "target": "face"
+   },
+   "timeout": 60,
+   "images": 0,
+   "expect": {
+    "changed": true
+   }
+  },
+  {
+   "name": "round trip: load saved card",
+   "cmd": "card.load",
+   "args": {
+    "path": "cards/textures-plan.png"
+   },
+   "timeout": 240,
+   "images": 0,
+   "expect": {}
+  },
+  {
+   "name": "round trip: overlay is back with the same pixelHash",
+   "cmd": "overlay.list",
+   "args": {},
+   "timeout": 60,
+   "images": 0,
+   "expect": {
+    "overlays": "non-empty"
+   },
+   "note": "overlays[target=face].pixelHash equals the hash returned by the import step"
+  },
+  {
+   "name": "write a sample picture at the clothes top base size",
+   "cmd": "texture.sample",
+   "args": {
+    "file": "plan-top",
+    "target": "clothes_sub:b",
+    "pattern": "checker",
+    "overwrite": true
+   },
+   "timeout": 30,
+   "images": 0,
+   "expect": {
+    "file": "non-empty"
+   },
+   "sex": "female"
+  },
+  {
+   "name": "write a sample picture at the clothes top base size (male top)",
+   "cmd": "texture.sample",
+   "args": {
+    "file": "plan-top-m",
+    "target": "clothes:top",
+    "pattern": "checker",
+    "overwrite": true
+   },
+   "timeout": 30,
+   "images": 0,
+   "expect": {
+    "file": "non-empty"
+   },
+   "sex": "male"
+  },
+  {
+   "name": "clothes overlay (KCOX)",
+   "cmd": "texture.import",
+   "args": {
+    "target": "clothes_sub:b",
+    "file": "imports/plan-top.png"
+   },
+   "timeout": 180,
+   "images": 0,
+   "expect": {},
+   "sex": "female"
+  },
+  {
+   "name": "clothes overlay (KCOX) (male top)",
+   "cmd": "texture.import",
+   "args": {
+    "target": "clothes:top",
+    "file": "imports/plan-top-m.png"
+   },
+   "timeout": 180,
+   "images": 0,
+   "expect": {},
+   "sex": "male"
+  },
+  {
+   "name": "restore clothes",
+   "cmd": "texture.restore",
+   "args": {
+    "target": "clothes_sub:b"
+   },
+   "timeout": 60,
+   "images": 0,
+   "expect": {},
+   "sex": "female"
+  },
+  {
+   "name": "restore clothes (male top)",
+   "cmd": "texture.restore",
+   "args": {
+    "target": "clothes:top"
+   },
+   "timeout": 60,
+   "images": 0,
+   "expect": {},
+   "sex": "male"
+  },
+  {
+   "name": "material set rimV on body",
+   "cmd": "material.set",
+   "args": {
+    "target": "body",
+    "properties": {
+     "rimV": 0.2
+    }
+   },
+   "timeout": 60,
+   "images": 0,
+   "expect": {
+    "changes": "non-empty",
+    "undoId": "exists"
+   }
+  },
+  {
+   "name": "material undo",
+   "cmd": "texture.undo",
+   "args": {},
+   "timeout": 60,
+   "images": 0,
+   "expect": {}
+  },
+  {
+   "name": "accessory texture replacement (MaterialEditor)",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "acc:0"
+   },
+   "timeout": 60,
+   "images": 0,
+   "expect": {},
+   "note": "Only when an accessory is worn; then texture.import with resize=true, round trip as above."
+  },
+  {
+   "name": "hair front detail",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "hair:front"
+   },
+   "timeout": 60,
+   "expect": {
+    "targets": "hair:front row with materials"
+   }
+  },
+  {
+   "name": "hair front export original",
+   "cmd": "texture.export",
+   "args": {
+    "target": "hair:front",
+    "kind": "original"
+   },
+   "timeout": 60,
+   "expect": {
+    "files": "non-empty"
+   }
+  },
+  {
+   "name": "hair front sample at base size",
+   "cmd": "texture.sample",
+   "args": {
+    "file": "plan-hair",
+    "width": 1024,
+    "height": 1024,
+    "pattern": "stripes",
+    "color": "#20ff80",
+    "alpha": 255,
+    "overwrite": true
+   },
+   "timeout": 60,
+   "expect": {
+    "file": "non-empty"
+   }
+  },
+  {
+   "name": "hair before shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:head"
+    ],
+    "width": 512,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true
+  },
+  {
+   "name": "hair replace (MaterialEditor)",
+   "cmd": "texture.import",
+   "args": {
+    "target": "hair:front",
+    "file": "imports/plan-hair.png",
+    "texture": "ColorMask"
+   },
+   "timeout": 60,
+   "expect": {
+    "applied": "mechanism MaterialEditor"
+   }
+  },
+  {
+   "name": "hair after shot (green stripes on fringe)",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:head"
+    ],
+    "width": 512,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true
+  },
+  {
+   "name": "hair save card",
+   "cmd": "card.save",
+   "args": {
+    "path": "cards/textures-hair.png",
+    "overwrite": true
+   },
+   "timeout": 60
+  },
+  {
+   "name": "hair restore original",
+   "cmd": "texture.restore",
+   "args": {
+    "target": "hair:front"
+   },
+   "timeout": 60,
+   "expect": {
+    "changed": true
+   }
+  },
+  {
+   "name": "hair restored shot (original hair again)",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:head"
+    ],
+    "width": 512,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true
+  },
+  {
+   "name": "hair load saved card",
+   "cmd": "card.load",
+   "args": {
+    "path": "cards/textures-hair.png"
+   },
+   "timeout": 120
+  },
+  {
+   "name": "hair after load shot (green stripes must be back)",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:head"
+    ],
+    "width": 512,
+    "height": 512
+   },
+   "timeout": 60,
+   "images": true
+  },
+  {
+   "name": "hair cleanup restore",
+   "cmd": "texture.restore",
+   "args": {
+    "target": "hair:front"
+   },
+   "timeout": 60
+  }
+ ],
+ "variables": {
+  "$task": "task id returned by the 'paint task create' step"
+ },
+ "expectSyntax": "dotted path into the result; true/false/string = equal, 'non-empty' = present and not empty, 'exists' = key present; error = expected error code. tools/rt_run.ps1 records the result; compare it with expect."
+}

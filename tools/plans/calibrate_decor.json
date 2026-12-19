@@ -1,0 +1,591 @@
+{
+ "module": "decor",
+ "steps": [
+  {
+   "name": "01_status",
+   "cmd": "maker.status",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "ready=true"
+  },
+  {
+   "name": "10_iris_w_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.iris_width": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "10_iris_w_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.eye.iris_width=0"
+  },
+  {
+   "name": "10_iris_w_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.iris_width": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "10_iris_w_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.eye.iris_width=1"
+  },
+  {
+   "name": "10_iris_w_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.eye.iris_width"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default"
+  },
+  {
+   "name": "11_iris_h_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.iris_height": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "11_iris_h_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.eye.iris_height=0"
+  },
+  {
+   "name": "11_iris_h_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.iris_height": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "11_iris_h_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.eye.iris_height=1"
+  },
+  {
+   "name": "11_iris_h_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.eye.iris_height"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default"
+  },
+  {
+   "name": "12_hl_up_y_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.hl_up_y": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "12_hl_up_y_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.eye.hl_up_y=0"
+  },
+  {
+   "name": "12_hl_up_y_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.hl_up_y": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "12_hl_up_y_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.eye.hl_up_y=1"
+  },
+  {
+   "name": "12_hl_up_y_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.eye.hl_up_y"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default"
+  },
+  {
+   "name": "13_hl_down_y_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.hl_down_y": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "13_hl_down_y_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.eye.hl_down_y=0"
+  },
+  {
+   "name": "13_hl_down_y_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.hl_down_y": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "13_hl_down_y_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:eyes"
+    ],
+    "width": 640,
+    "height": 320
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.eye.hl_down_y=1"
+  },
+  {
+   "name": "13_hl_down_y_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.eye.hl_down_y"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default"
+  },
+  {
+   "name": "20_mole_on",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.mole.id": 1,
+     "face.mole.color": "#000000FF",
+     "face.mole.size": 0.9
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "mole visible"
+  },
+  {
+   "name": "21_mole_x_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.mole.x": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "21_mole_x_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 640,
+    "height": 640
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.mole.x=0"
+  },
+  {
+   "name": "21_mole_x_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.mole.x": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "21_mole_x_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 640,
+    "height": 640
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.mole.x=1"
+  },
+  {
+   "name": "21_mole_x_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.mole.x"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default"
+  },
+  {
+   "name": "22_mole_y_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.mole.y": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "22_mole_y_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 640,
+    "height": 640
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.mole.y=0"
+  },
+  {
+   "name": "22_mole_y_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.mole.y": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "22_mole_y_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 640,
+    "height": 640
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.mole.y=1"
+  },
+  {
+   "name": "22_mole_y_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.mole.y"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default"
+  },
+  {
+   "name": "23_mole_off",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.mole.id",
+     "face.mole.color",
+     "face.mole.size"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "mole off"
+  },
+  {
+   "name": "30_paint_on",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.makeup.paint1_id": 1,
+     "face.makeup.paint1_color": "#FF0000FF",
+     "face.makeup.paint1_size": 0.9
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "paint visible"
+  },
+  {
+   "name": "31_paint_x_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.makeup.paint1_x": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "31_paint_x_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 640,
+    "height": 640
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.makeup.paint1_x=0"
+  },
+  {
+   "name": "31_paint_x_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.makeup.paint1_x": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "31_paint_x_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 640,
+    "height": 640
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.makeup.paint1_x=1"
+  },
+  {
+   "name": "31_paint_x_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.makeup.paint1_x"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default"
+  },
+  {
+   "name": "32_paint_y_0",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.makeup.paint1_y": 0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 0"
+  },
+  {
+   "name": "32_paint_y_0_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 640,
+    "height": 640
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.makeup.paint1_y=0"
+  },
+  {
+   "name": "32_paint_y_1",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.makeup.paint1_y": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "set 1"
+  },
+  {
+   "name": "32_paint_y_1_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 640,
+    "height": 640
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "face.makeup.paint1_y=1"
+  },
+  {
+   "name": "32_paint_y_reset",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.makeup.paint1_y"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "default"
+  },
+  {
+   "name": "33_paint_off",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.makeup.paint1_id",
+     "face.makeup.paint1_color",
+     "face.makeup.paint1_size"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "paint off"
+  },
+  {
+   "name": "99_log",
+   "cmd": "sys.log",
+   "args": {
+    "tail": 60
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "log tail"
+  }
+ ]
+}

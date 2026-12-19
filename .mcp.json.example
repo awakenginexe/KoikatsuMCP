@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "koikatu-maker": {
+      "command": "dotnet",
+      "args": ["C:/path/to/KoikatuMakerMCP/server/KoikatuMakerMCP.Server.dll"],
+      "env": { "KOIKATU_DIR": "C:/path/to/Koikatsu" }
+    }
+  }
+}

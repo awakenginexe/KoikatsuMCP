@@ -1,0 +1,754 @@
+{
+ "module": "assets",
+ "steps": [
+  {
+   "name": "01_status",
+   "cmd": "maker.status",
+   "args": {},
+   "timeout": 15,
+   "images": false,
+   "expect": "ready=true, insideMaker=true."
+  },
+  {
+   "name": "02_categories",
+   "cmd": "asset.categories",
+   "args": {},
+   "timeout": 30,
+   "images": false,
+   "expect": "At least 40 categories; hair_front, clothes_top, acc_neck and face_eyebrow present; clothes_top has mod > 0 and total > mod; applyTargets lists top, accessory, hair_front."
+  },
+  {
+   "name": "03_probe_bridge",
+   "cmd": "asset.probe",
+   "args": {
+    "which": "bridge"
+   },
+   "timeout": 30,
+   "images": false,
+   "expect": "sideloaderBridgeAvailable=true, loadedArchives > 100, modsDirectory ends with mods. If false the stable ids of mod items cannot work: stop and report."
+  },
+  {
+   "name": "04_probe_list_rows",
+   "cmd": "asset.probe",
+   "args": {
+    "which": "list_rows",
+    "category": "clothes_top"
+   },
+   "timeout": 180,
+   "images": false,
+   "expect": "3 vanilla + up to 3 mod rows with raw columns (Name, MainAB, ThumbAB, ...). Record whether sexRaw differs from sexViaGetInfoInt (ClothingUnlocker effect)."
+  },
+  {
+   "name": "05_search_vanilla_hair",
+   "cmd": "asset.search",
+   "args": {
+    "category": "hair_front",
+    "source": "vanilla",
+    "limit": 5
+   },
+   "timeout": 180,
+   "images": false,
+   "expect": "total > 5, 5 rows, every id starts with \"vanilla:\", rows have no 'mod' field, nextOffset=5."
+  },
+  {
+   "name": "06_search_mod_hair",
+   "cmd": "asset.search",
+   "args": {
+    "category": "hair_front",
+    "source": "mod",
+    "limit": 5
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "total > 100; ids look like \"<guid>:<slot>\" (guid contains a dot or letters, slot numeric); rows carry 'mod' name; rid >= 100000000."
+  },
+  {
+   "name": "07_search_query",
+   "cmd": "asset.search",
+   "args": {
+    "category": "clothes_top",
+    "query": "sailor",
+    "limit": 8
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "Rows whose names contain 'sailor' rank first (name hits before mod-name hits); total matches the number of rows."
+  },
+  {
+   "name": "08_search_page2",
+   "cmd": "asset.search",
+   "args": {
+    "category": "clothes_top",
+    "query": "sailor",
+    "limit": 4,
+    "offset": 4
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "Different rows than the first 4 of step 07; offset=4."
+  },
+  {
+   "name": "09_search_group",
+   "cmd": "asset.search",
+   "args": {
+    "category": "accessory",
+    "source": "vanilla",
+    "limit": 6
+   },
+   "timeout": 120,
+   "images": false,
+   "expect": "Rows come from several acc_* categories (cat field differs)."
+  },
+  {
+   "name": "10_search_bad_category",
+   "cmd": "asset.search",
+   "args": {
+    "category": "hair_frnt"
+   },
+   "timeout": 15,
+   "images": false,
+   "expect": "Error BAD_ARGS whose hint contains 'hair_front' (close match) and the category list."
+  },
+  {
+   "name": "11_sheet_vanilla_hair",
+   "cmd": "asset.sheet",
+   "args": {
+    "category": "hair_front",
+    "source": "vanilla",
+    "limit": 12
+   },
+   "timeout": 300,
+   "images": true,
+   "expect": "ONE image, 12 numbered cells, legend of 12 entries with n/id/name. Judge visually: thumbnails are recognisable hair, numbers 1-12 readable top-left of each cell. Record thumbFailures if any."
+  },
+  {
+   "name": "12_sheet_vanilla_hair_again",
+   "cmd": "asset.sheet",
+   "args": {
+    "category": "hair_front",
+    "source": "vanilla",
+    "limit": 12
+   },
+   "timeout": 300,
+   "images": true,
+   "expect": "Identical image to step 11 and clearly faster (disk cache hit): record both durations."
+  },
+  {
+   "name": "13_sheet_mod_tops",
+   "cmd": "asset.sheet",
+   "args": {
+    "category": "clothes_top",
+    "source": "mod",
+    "limit": 24,
+    "cell": 96
+   },
+   "timeout": 300,
+   "images": true,
+   "expect": "One image with 24 cells (96 px). Failed or missing thumbnails are dark red cells listed in thumbFailures or marked thumb:none in the legend; the call still succeeds and the game does not stall."
+  },
+  {
+   "name": "14_sheet_ids_with_unknown",
+   "cmd": "asset.sheet",
+   "args": {
+    "category": "hair_front",
+    "ids": [
+     "vanilla:2",
+     "vanilla:3",
+     "vanilla:999999"
+    ]
+   },
+   "timeout": 120,
+   "images": true,
+   "expect": "Image with 2 cells; notFound = [\"vanilla:999999\"]."
+  },
+  {
+   "name": "15_probe_thumbnails",
+   "cmd": "asset.probe",
+   "args": {
+    "which": "thumbnails",
+    "category": "clothes_top",
+    "count": 12
+   },
+   "timeout": 180,
+   "images": false,
+   "expect": "Per item width/height/format/readable. bundlesAfterBalancedUnload equals bundlesBefore (balanced reference counts) and texturesAfterUnloadUnused is within a few of texturesBefore. Record readable=false cases."
+  },
+  {
+   "name": "16_camera",
+   "cmd": "camera.set",
+   "args": {
+    "view": "front",
+    "focus": "full"
+   },
+   "timeout": 15,
+   "images": false,
+   "expect": "Camera placed; used for all before/after shots."
+  },
+  {
+   "name": "17_shot_before",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front",
+     "front:face"
+    ],
+    "width": 640,
+    "height": 800
+   },
+   "timeout": 120,
+   "images": true,
+   "expect": "Two images of the default character."
+  },
+  {
+   "name": "18_worn_before",
+   "cmd": "asset.worn",
+   "args": {},
+   "timeout": 30,
+   "images": false,
+   "expect": "Arrays: hair (4 entries with ids), clothes (9 entries with target names top..shoes_outdoor), topParts, accessories (likely empty), accessorySlots=20 (or more). Every id is 'vanilla:N' or '<guid>:<slot>'."
+  },
+  {
+   "name": "19_apply_hair_front",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "hair_front",
+    "id": "vanilla:2",
+    "colors": [
+     "#C0397A"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=true, effective equals id, colorsApplied=true."
+  },
+  {
+   "name": "20_shot_hair",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front",
+     "front:face"
+    ],
+    "width": 640,
+    "height": 800
+   },
+   "timeout": 120,
+   "images": true,
+   "expect": "Hair front changed from step 17 and magenta-ish; the other parts unchanged."
+  },
+  {
+   "name": "21_apply_hair_bad",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "hair_front",
+    "id": "vanilla:999999"
+   },
+   "timeout": 30,
+   "images": false,
+   "expect": "Error NOT_FOUND with a hint listing closest ids or the search advice; the hair stays as in step 19 (check with asset.worn)."
+  },
+  {
+   "name": "22_apply_hair_wrong_form",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "hair_front",
+    "id": "not-an-id"
+   },
+   "timeout": 30,
+   "images": false,
+   "expect": "Error BAD_ARGS (unrecognised id) or NOT_FOUND; the hair stays unchanged."
+  },
+  {
+   "name": "23_apply_bottom_mod",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "bottom",
+    "id": "A-fan.ft_gal_mods:850"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=true and effective=\"A-fan.ft_gal_mods:850\". If NOT_FOUND with 'not installed': that mod is absent here; pick any id from step 06/13 style searches instead and record."
+  },
+  {
+   "name": "24_apply_top",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "top",
+    "id": "vanilla:2"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=true; record topKind in the result (0 plain, 1 sailor, 2 jacket). If CONFLICT (a male-only top for this female character): record it, use another top id from asset.search clothes_top sex=female for steps 24, 45 and 49 (keep 45 and 49 different from 24), and judge steps 47 and 52 against that id."
+  },
+  {
+   "name": "25_shot_clothes",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front"
+    ],
+    "width": 640,
+    "height": 800
+   },
+   "timeout": 120,
+   "images": true,
+   "expect": "New top and bottom visible compared with step 20."
+  },
+  {
+   "name": "26_color_top",
+   "cmd": "asset.color",
+   "args": {
+    "target": "top",
+    "colors": [
+     "#1F3A93",
+     "#FFFFFF"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "layers[0].color=#1F3A93, layers[1].color=#FFFFFF; persisted=true."
+  },
+  {
+   "name": "27_shot_color",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front"
+    ],
+    "width": 640,
+    "height": 800
+   },
+   "timeout": 120,
+   "images": true,
+   "expect": "Top is blue where it was a different colour in step 25 (some layers may be unused by the item)."
+  },
+  {
+   "name": "28_color_hair",
+   "cmd": "asset.color",
+   "args": {
+    "target": "hair_front",
+    "colors": [
+     "#2A2A2A"
+    ],
+    "length": 0.5
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "base=#2A2A2A, start/end derived (darker/lighter), length=0.5."
+  },
+  {
+   "name": "29_apply_acc_no_category",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "vanilla:2",
+    "slot": 0
+   },
+   "timeout": 15,
+   "images": false,
+   "expect": "Error BAD_ARGS 'ambiguous without a category' with the acc_* list in the hint."
+  },
+  {
+   "name": "30_apply_acc_vanilla",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "vanilla:2",
+    "slot": 0,
+    "category": "acc_neck"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=true, slot=0, category=acc_neck, colors has 4 entries. If NOT_FOUND vanilla:2 does not exist: use a vanilla id from asset.search acc_neck source=vanilla."
+  },
+  {
+   "name": "31_apply_acc_mod",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "com3d2.hair:32030",
+    "slot": 1,
+    "category": "acc_head"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=true; parent shows the item's default (a_n_headside expected). NOT_FOUND 'not installed' = mod absent: use another mod accessory."
+  },
+  {
+   "name": "32_acc_set_transform",
+   "cmd": "accessory.set",
+   "args": {
+    "slot": 1,
+    "pos": [
+     0,
+     2,
+     0
+    ],
+    "rot": [
+     0,
+     45,
+     0
+    ],
+    "scl": [
+     1.2,
+     1.2,
+     1.2
+    ]
+   },
+   "timeout": 30,
+   "images": false,
+   "expect": "Result pos [0,2,0], rot [0,45,0], scl [1.2,1.2,1.2], no 'adjusted'."
+  },
+  {
+   "name": "33_acc_set_clamp",
+   "cmd": "accessory.set",
+   "args": {
+    "slot": 1,
+    "pos": [
+     0,
+     500,
+     0
+    ],
+    "rot": [
+     0,
+     400,
+     0
+    ],
+    "scl": [
+     0,
+     0,
+     0
+    ]
+   },
+   "timeout": 30,
+   "images": false,
+   "expect": "adjusted lists pos y=100, rot y=40, scl 0.01 (clamps reported, not errors)."
+  },
+  {
+   "name": "34_acc_set_bad_parent",
+   "cmd": "accessory.set",
+   "args": {
+    "slot": 1,
+    "parent": "a_n_hedd"
+   },
+   "timeout": 15,
+   "images": false,
+   "expect": "Error BAD_ARGS, hint says 'Did you mean a_n_head' and lists valid parents; slot unchanged."
+  },
+  {
+   "name": "35_acc_set_reparent",
+   "cmd": "accessory.set",
+   "args": {
+    "slot": 1,
+    "parent": "a_n_head",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scl": [
+     1,
+     1,
+     1
+    ]
+   },
+   "timeout": 30,
+   "images": false,
+   "expect": "parent=a_n_head, transform reset."
+  },
+  {
+   "name": "36_probe_more_accessories_before",
+   "cmd": "asset.probe",
+   "args": {
+    "which": "more_accessories"
+   },
+   "timeout": 30,
+   "images": false,
+   "expect": "moreAccessoriesFound=true (MoreAccessories is installed); arraysBefore lengths all equal (20 on a fresh character)."
+  },
+  {
+   "name": "37_apply_acc_slot20",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "com3d2.hair:32030",
+    "slot": 20,
+    "category": "acc_head"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "Either applied=true (slot 20 created through MoreAccessories) or UNSUPPORTED with a hint; never a crash. Record which."
+  },
+  {
+   "name": "38_probe_more_accessories_after",
+   "cmd": "asset.probe",
+   "args": {
+    "which": "more_accessories"
+   },
+   "timeout": 30,
+   "images": false,
+   "expect": "If step 37 applied: parts, objAccessory, infoAccessory and cusAcsCmp are all >= 21 (arrays grew together). Record showSlotBefore/After semantics."
+  },
+  {
+   "name": "39_shot_accessories",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front",
+     "front:face"
+    ],
+    "width": 640,
+    "height": 800
+   },
+   "timeout": 120,
+   "images": true,
+   "expect": "Neck accessory and head accessory visible."
+  },
+  {
+   "name": "40_worn_with_accessories",
+   "cmd": "asset.worn",
+   "args": {},
+   "timeout": 30,
+   "images": false,
+   "expect": "accessories lists slots 0, 1 (and 20 if applied) with stable ids, parent, move values and 4 colours each."
+  },
+  {
+   "name": "41_deps_list",
+   "cmd": "deps.list",
+   "args": {
+    "coordinate": "current"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "mods contains com3d2.hair and A-fan.ft_gal_mods (if those applied) with name/author, items showing stable ids and where ('outfit 0 bottom', 'outfit 0 accessory slot 1'); vanillaItems > 0; unresolved empty."
+  },
+  {
+   "name": "42_card_save",
+   "cmd": "card.save",
+   "args": {
+    "path": "assets_test/roundtrip.png",
+    "overwrite": true
+   },
+   "timeout": 120,
+   "images": false,
+   "expect": "Saved to the workspace."
+  },
+  {
+   "name": "43_deps_card",
+   "cmd": "deps.card",
+   "args": {
+    "path": "assets_test/roundtrip.png"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "mods lists the same mod GUIDs as step 41, installed=true for each, missing=[]; uses mention 'outfit 0 bottom' / 'accessory slot'. extData contains the Sideloader resolver id."
+  },
+  {
+   "name": "44_deps_card_bad_path",
+   "cmd": "deps.card",
+   "args": {
+    "path": "C:/Windows/system32/notepad.exe"
+   },
+   "timeout": 15,
+   "images": false,
+   "expect": "Error FORBIDDEN_PATH (outside workspace and UserData)."
+  },
+  {
+   "name": "45_change_after_save",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "top",
+    "id": "vanilla:3"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=true (changes after the save, to be reverted by the load). If CONFLICT (a male-only top for this female character): record it, use another top id from asset.search clothes_top sex=female for steps 24, 45 and 49 (keep 45 and 49 different from 24), and judge steps 47 and 52 against that id."
+  },
+  {
+   "name": "46_card_load",
+   "cmd": "card.load",
+   "args": {
+    "path": "assets_test/roundtrip.png"
+   },
+   "timeout": 180,
+   "images": false,
+   "expect": "Loaded."
+  },
+  {
+   "name": "47_worn_after_load",
+   "cmd": "asset.worn",
+   "args": {},
+   "timeout": 30,
+   "images": false,
+   "expect": "Same stable ids as step 40 and the top is the one applied in step 24 (not the one from step 45), bottom A-fan.ft_gal_mods:850, hair front vanilla:2, accessory slots as saved: proves ids survive a save/load round trip through Sideloader's resolver."
+  },
+  {
+   "name": "48_shot_after_load",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front",
+     "front:face"
+    ],
+    "width": 640,
+    "height": 800
+   },
+   "timeout": 120,
+   "images": true,
+   "expect": "Looks like step 39 (hair colour included)."
+  },
+  {
+   "name": "49_persist_false",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "top",
+    "id": "vanilla:4",
+    "persist": false
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=true, persisted=false. If CONFLICT (a male-only top for this female character): record it, use another top id from asset.search clothes_top sex=female for steps 24, 45 and 49 (keep 45 and 49 different from 24), and judge steps 47 and 52 against that id."
+  },
+  {
+   "name": "50_card_save_unpersisted",
+   "cmd": "card.save",
+   "args": {
+    "path": "assets_test/unpersisted.png",
+    "overwrite": true
+   },
+   "timeout": 120,
+   "images": false,
+   "expect": "Saved."
+  },
+  {
+   "name": "51_card_load_unpersisted",
+   "cmd": "card.load",
+   "args": {
+    "path": "assets_test/unpersisted.png"
+   },
+   "timeout": 180,
+   "images": false,
+   "expect": "Loaded."
+  },
+  {
+   "name": "52_worn_unpersisted",
+   "cmd": "asset.worn",
+   "args": {
+    "coordinate": "current"
+   },
+   "timeout": 30,
+   "images": false,
+   "expect": "Settles probe P2: top is the step 24 top if direct edits without AssignCoordinate are not saved (report 04 section 3.6); the step 49 top would mean they are."
+  },
+  {
+   "name": "53_probe_assign_coordinate",
+   "cmd": "asset.probe",
+   "args": {
+    "which": "assign_coordinate"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "afterChangeClothes_saved == originalId and afterAssign_saved == candidateId; restored_live == restored_saved == originalId."
+  },
+  {
+   "name": "54_apply_for_undo",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "bottom",
+    "id": "vanilla:2"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=true."
+  },
+  {
+   "name": "55_undo",
+   "cmd": "history.undo",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "Undo of 'asset.apply bottom' (history.undo comes from the bones/history module; skip if the command does not exist)."
+  },
+  {
+   "name": "56_worn_after_undo",
+   "cmd": "asset.worn",
+   "args": {},
+   "timeout": 30,
+   "images": false,
+   "expect": "Bottom is back to the id it had before step 54."
+  },
+  {
+   "name": "57_clear_accessory",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "none",
+    "slot": 0
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "cleared=true; asset.worn no longer lists slot 0."
+  },
+  {
+   "name": "58_worn_after_clear",
+   "cmd": "asset.worn",
+   "args": {},
+   "timeout": 30,
+   "images": false,
+   "expect": "No accessory in slot 0."
+  },
+  {
+   "name": "59_probe_top_kinds",
+   "cmd": "asset.probe",
+   "args": {
+    "which": "top_kinds"
+   },
+   "timeout": 180,
+   "images": false,
+   "expect": "Counts of sailor (kind 1) and jacket (kind 2) tops with sample ids. Follow-up by hand: apply a sailor sample, then top_part_a with a category 200 id, then recolour, to settle P6 (which ChangeCustomClothes form sub-part tops need)."
+  },
+  {
+   "name": "60_probe_null_parent",
+   "cmd": "asset.probe",
+   "args": {
+    "which": "null_parent"
+   },
+   "timeout": 180,
+   "images": false,
+   "expect": "nullParentRows count and samples; wornSlots shows parentKey/partsOfHead per slot. Follow-up by hand: apply a sample (P7)."
+  },
+  {
+   "name": "61_catalog_refresh",
+   "cmd": "catalog.refresh",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "cleared=true; restartNeeded=false unless zipmods were added after launch (then changedSinceLaunch names them)."
+  },
+  {
+   "name": "62_search_after_refresh",
+   "cmd": "asset.search",
+   "args": {
+    "category": "hair_front",
+    "source": "mod",
+    "limit": 3
+   },
+   "timeout": 180,
+   "images": false,
+   "expect": "Works after the refresh (catalog rebuilt on demand), same total as step 06."
+  },
+  {
+   "name": "63_final_worn",
+   "cmd": "asset.worn",
+   "args": {},
+   "timeout": 30,
+   "images": false,
+   "expect": "Consistent final state; no errors in sys.log during the whole plan (check with sys.log tail)."
+  }
+ ]
+}

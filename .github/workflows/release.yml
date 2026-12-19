@@ -1,0 +1,101 @@
+name: Publish release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  publish:
+    if: github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check that the tag matches the source version
+        run: python3 -I tools/check_version.py --tag "${{ github.ref_name }}"
+
+      - name: Verify and publish the release package
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Expected a stable version tag such as v0.3.0." >&2
+            exit 1
+          fi
+
+          archive="KoikatuMakerMCP-${RELEASE_TAG#v}.zip"
+          tag_commit=$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq '.sha')
+          # The plugin must be built against an installed copy of Koikatsu before pushing the tag.
+          release=$(gh release view "$RELEASE_TAG" --json targetCommitish,isDraft,isPrerelease,assets) || {
+            echo "Create a draft for $RELEASE_TAG with $archive and $archive.sha256 before pushing the tag." >&2
+            exit 1
+          }
+          if ! jq -e --arg commit "$tag_commit" --arg zip "$archive" '
+            .targetCommitish == $commit and
+            (.isPrerelease | not) and
+            (.assets | all(.state == "uploaded")) and
+            ([.assets[].name] | sort) == ([$zip, ($zip + ".sha256")] | sort)
+          ' <<< "$release" >/dev/null; then
+            echo "The release must target the tag's commit and contain exactly its ZIP and checksum." >&2
+            exit 1
+          fi
+
+          download_dir=$(mktemp -d)
+          gh release download "$RELEASE_TAG" --pattern "$archive" --pattern "$archive.sha256" --dir "$download_dir"
+          python3 - "$download_dir/$archive" "${RELEASE_TAG#v}" <<'PY'
+          import hashlib
+          from pathlib import Path
+          import re
+          import sys
+          import zipfile
+
+          archive = Path(sys.argv[1])
+          version = sys.argv[2]
+          expected = archive.with_suffix(".zip.sha256").read_text().split()
+          if expected != [hashlib.sha256(archive.read_bytes()).hexdigest(), archive.name]:
+              sys.exit("Release ZIP checksum does not match the checksum asset.")
+
+          local_path = re.compile(rb"(?i)(?:[a-z]:[\\/]+(?:users|documents and settings)[\\/]+|/home/)")
+          required = {"plugin/KoikatuMakerMCP.dll", "server/KoikatuMakerMCP.Server.dll", "README.md", "LICENSE", "NOTICE.md"}
+          top_level = {"plugin", "server", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE.md", ".mcp.json.example"}
+          with zipfile.ZipFile(archive) as package:
+              names = package.namelist()
+              missing = sorted(required - set(names))
+              if missing:
+                  sys.exit("Release ZIP is missing required files: " + ", ".join(missing))
+              corrupt = package.testzip()
+              if corrupt is not None:
+                  sys.exit("Release ZIP is corrupt at " + corrupt)
+              unexpected = sorted({n.split("/", 1)[0] for n in names} - top_level)
+              unexpected += [n for n in names if n.startswith("plugin/") and n not in ("plugin/", "plugin/KoikatuMakerMCP.dll")]
+              if unexpected:
+                  sys.exit("Release ZIP contains unexpected entries: " + ", ".join(unexpected))
+              if f'"KoikatuMakerMCP.Server/{version}"'.encode() not in package.read("server/KoikatuMakerMCP.Server.deps.json"):
+                  sys.exit(f"The packaged server is not version {version}.")
+              if version.encode("utf-16-le") not in package.read("plugin/KoikatuMakerMCP.dll"):
+                  sys.exit(f"The packaged plugin does not carry version {version}.")
+              for entry in package.infolist():
+                  name = entry.filename
+                  if re.search(r"(?i)(?:^|/)(?:UserData|fixtures)/|\.(?:pdb|log|zipmod|png|unity3d)$", name):
+                      sys.exit("Release ZIP contains debug or local game data: " + name)
+                  data = package.read(entry)
+                  if any(local_path.search(sample) for sample in (data, data[::2], data[1::2])):
+                      sys.exit("Release ZIP contains a local user path in " + name)
+          PY
+
+          if [[ $(jq -r '.isDraft' <<< "$release") == true ]]; then
+            gh release edit "$RELEASE_TAG" --verify-tag --draft=false --latest
+          fi

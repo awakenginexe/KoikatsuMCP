@@ -1,0 +1,81 @@
+{
+ "module": "explore",
+ "steps": [
+  {
+   "name": "01_cats",
+   "cmd": "asset.categories",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": ""
+  },
+  {
+   "name": "02_search_acc_head",
+   "cmd": "asset.search",
+   "args": {
+    "category": "acc_head",
+    "source": "vanilla",
+    "limit": 25
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": ""
+  },
+  {
+   "name": "02_search_acc_face",
+   "cmd": "asset.search",
+   "args": {
+    "category": "acc_face",
+    "source": "vanilla",
+    "limit": 25
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": ""
+  },
+  {
+   "name": "02_search_acc_neck",
+   "cmd": "asset.search",
+   "args": {
+    "category": "acc_neck",
+    "source": "vanilla",
+    "limit": 25
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": ""
+  },
+  {
+   "name": "02_search_acc_hand",
+   "cmd": "asset.search",
+   "args": {
+    "category": "acc_hand",
+    "source": "vanilla",
+    "limit": 25
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": ""
+  },
+  {
+   "name": "03_search_mod_head",
+   "cmd": "asset.search",
+   "args": {
+    "category": "acc_head",
+    "source": "mod",
+    "limit": 10
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": ""
+  },
+  {
+   "name": "04_sys_info",
+   "cmd": "sys.info",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": ""
+  }
+ ]
+}

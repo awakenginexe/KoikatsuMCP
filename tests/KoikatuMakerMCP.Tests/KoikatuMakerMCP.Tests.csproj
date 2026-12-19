@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>KoikatuMakerMCP.Tests</RootNamespace>
+    <!-- The linked plugin sources are net35-era code; keep their style warnings out of the test build. -->
+    <NoWarn>$(NoWarn);CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625;CS8765;CS8767;CS8981</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="ModelContextProtocol" Version="2.4.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\KoikatuMakerMCP.Client\KoikatuMakerMCP.Client.csproj" />
+    <ProjectReference Include="..\..\src\KoikatuMakerMCP.Server\KoikatuMakerMCP.Server.csproj" />
+  </ItemGroup>
+
+  <!-- Unity-free plugin sources are compiled straight into the tests so the real code is what gets exercised. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\KoikatuMakerMCP.Plugin\Core\Json.cs" Link="PluginSrc\Json.cs" />
+    <Compile Include="..\..\src\KoikatuMakerMCP.Plugin\Core\Wire.cs" Link="PluginSrc\Wire.cs" />
+    <Compile Include="..\..\src\KoikatuMakerMCP.Plugin\Core\Commands.cs" Link="PluginSrc\Commands.cs" />
+    <Compile Include="..\..\src\KoikatuMakerMCP.Plugin\Core\PathPolicy.cs" Link="PluginSrc\PathPolicy.cs" />
+    <Compile Include="..\..\src\KoikatuMakerMCP.Plugin\Core\Sandbox.cs" Link="PluginSrc\Sandbox.cs" />
+    <Compile Include="..\..\src\KoikatuMakerMCP.Plugin\Core\Dispatcher.cs" Link="PluginSrc\Dispatcher.cs" />
+    <Compile Include="..\..\src\KoikatuMakerMCP.Plugin\Core\UndoStack.cs" Link="PluginSrc\UndoStack.cs" />
+    <Compile Include="..\..\src\KoikatuMakerMCP.Plugin\Core\SimulatedMissing.cs" Link="PluginSrc\SimulatedMissing.cs" />
+    <Compile Include="..\..\src\KoikatuMakerMCP.Plugin\Net\LineServer.cs" Link="PluginSrc\LineServer.cs" />
+    <!-- Convention: Unity-free plugin code that tests should exercise is named *.Pure.cs anywhere under the plugin project. -->
+    <Compile Include="..\..\src\KoikatuMakerMCP.Plugin\**\*.Pure.cs" Link="PluginSrc\Pure\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

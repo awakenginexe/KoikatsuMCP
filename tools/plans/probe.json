@@ -1,0 +1,5 @@
+{"module":"probe","steps":[
+{"name":"01_bounds","cmd":"probe.bounds","args":{},"timeout":60,"expect":"baked vs renderer bounds, head bone, outside renderers (floor plate)"},
+{"name":"02_bones","cmd":"probe.bones","args":{"filter":"head,eye,neck,foot,toe,hip,spine,shoulder,hand,nose,mouth,ear,cheek,chin,waist,leg,knee,thigh","limit":500},"timeout":60,"expect":"names and world positions"},
+{"name":"03_bones_n_height","cmd":"probe.bones","args":{"filter":"n_height,cf_n,BodyTop,p_cf","limit":50},"timeout":60,"expect":"height root scale"}
+]}

@@ -1,0 +1,465 @@
+{
+ "module": "missing",
+ "steps": [
+  {
+   "name": "01_info",
+   "cmd": "sys.info",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "simulatedMissing lists all seven; integrations reported absent"
+  },
+  {
+   "name": "02_deps_list",
+   "cmd": "deps.list",
+   "args": {
+    "coordinate": "current"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "works; names what the character uses"
+  },
+  {
+   "name": "10_bone_status",
+   "cmd": "bone.status",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "reports ABMX not installed (no crash)"
+  },
+  {
+   "name": "11_bone_list",
+   "cmd": "bone.list",
+   "args": {
+    "query": "thigh",
+    "limit": 5
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "catalogue still lists curated bones (no game needed)"
+  },
+  {
+   "name": "12_bone_get",
+   "cmd": "bone.get",
+   "args": {
+    "names": [
+     "cf_s_thigh01_L"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "clear 'ABMX not installed' error with hint"
+  },
+  {
+   "name": "13_bone_set",
+   "cmd": "bone.set",
+   "args": {
+    "bones": {
+     "cf_s_thigh01_L": {
+      "scale": [
+       1.2,
+       1,
+       1.2
+      ]
+     }
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "clear error, nothing changed"
+  },
+  {
+   "name": "14_bone_reset",
+   "cmd": "bone.reset",
+   "args": {
+    "all": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "clear error"
+  },
+  {
+   "name": "15_checkpoint",
+   "cmd": "checkpoint.create",
+   "args": {
+    "name": "nomods",
+    "note": "simulated missing mods"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "works or says clearly what it cannot store"
+  },
+  {
+   "name": "16_checkpoint_list",
+   "cmd": "checkpoint.list",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "lists"
+  },
+  {
+   "name": "20_set_in_range",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.width": 0.7
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "ok"
+  },
+  {
+   "name": "21_set_unlocked_range",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.width": 1.4
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "BAD_ARGS: outside 0..1, mentions SliderUnlocker"
+  },
+  {
+   "name": "22_shape_raw_out",
+   "cmd": "chara.shape",
+   "args": {
+    "part": "face",
+    "set": {
+     "0": 1.4
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "clamped or refused with a clear message"
+  },
+  {
+   "name": "23_get_flag",
+   "cmd": "chara.get",
+   "args": {
+    "keys": [
+     "face.eye.width"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "slider_unlocker:false"
+  },
+  {
+   "name": "24_reset_eye",
+   "cmd": "chara.reset",
+   "args": {
+    "keys": [
+     "face.eye.width"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "ok"
+  },
+  {
+   "name": "30_texture_targets",
+   "cmd": "texture.targets",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "each target names its (missing) mechanism or is marked unavailable"
+  },
+  {
+   "name": "31_face_detail",
+   "cmd": "texture.targets",
+   "args": {
+    "target": "face"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "clear note"
+  },
+  {
+   "name": "32_sample",
+   "cmd": "texture.sample",
+   "args": {
+    "file": "miss-face",
+    "target": "face",
+    "overwrite": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "written (or size unknown message)"
+  },
+  {
+   "name": "33_import_face_ksox",
+   "cmd": "texture.import",
+   "args": {
+    "target": "face",
+    "file": "imports/miss-face.png"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "clear 'KoiSkinOverlayX not installed' error"
+  },
+  {
+   "name": "33b_sample_top",
+   "cmd": "texture.sample",
+   "args": {
+    "file": "miss-top",
+    "target": "clothes_sub:b",
+    "overwrite": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "written",
+   "sex": "female"
+  },
+  {
+   "name": "34_import_top_kcox",
+   "cmd": "texture.import",
+   "args": {
+    "target": "clothes_sub:b",
+    "file": "imports/miss-top.png"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "clear 'KoiClothesOverlayX not installed' error",
+   "sex": "female"
+  },
+  {
+   "name": "35_import_hair_me",
+   "cmd": "texture.import",
+   "args": {
+    "target": "hair:front",
+    "file": "imports/miss-face.png",
+    "texture": "ColorMask"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "clear 'MaterialEditor not installed' error"
+  },
+  {
+   "name": "36_material_list",
+   "cmd": "material.list",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "clear error"
+  },
+  {
+   "name": "36b_material_set",
+   "cmd": "material.set",
+   "args": {
+    "target": "body",
+    "properties": {
+     "rimV": 0.2
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "UNSUPPORTED naming MaterialEditor"
+  },
+  {
+   "name": "37_overlay_list",
+   "cmd": "overlay.list",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "clear message"
+  },
+  {
+   "name": "38_restore",
+   "cmd": "texture.restore",
+   "args": {
+    "target": "face"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "clear error or nothing to restore"
+  },
+  {
+   "name": "40_asset_categories",
+   "cmd": "asset.categories",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "vanilla categories still listed"
+  },
+  {
+   "name": "41_search_mod",
+   "cmd": "asset.search",
+   "args": {
+    "category": "acc_head",
+    "source": "mod",
+    "limit": 3
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "empty list or clear note, no crash"
+  },
+  {
+   "name": "42_search_vanilla",
+   "cmd": "asset.search",
+   "args": {
+    "category": "acc_head",
+    "source": "vanilla",
+    "limit": 3
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "vanilla rows"
+  },
+  {
+   "name": "43_apply_vanilla_acc",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "vanilla:6",
+    "slot": 3,
+    "category": "acc_head"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied"
+  },
+  {
+   "name": "44_apply_slot20",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "vanilla:6",
+    "slot": 20,
+    "category": "acc_head"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "clear 'MoreAccessories not installed' error: slots 0-19 only"
+  },
+  {
+   "name": "45_apply_unknown_mod",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "missing.mod.guid:123",
+    "slot": 4,
+    "category": "acc_head"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "clear error naming the mod as not installed"
+  },
+  {
+   "name": "46_apply_unknown_hair",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "hair_front",
+    "id": "missing.mod.guid:7"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "clear error"
+  },
+  {
+   "name": "47_probe_more_acc",
+   "cmd": "asset.probe",
+   "args": {
+    "which": "more_accessories"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "reports absent"
+  },
+  {
+   "name": "48_probe_bridge",
+   "cmd": "asset.probe",
+   "args": {
+    "which": "bridge"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "reports Sideloader bridge unavailable"
+  },
+  {
+   "name": "49_catalog_refresh",
+   "cmd": "catalog.refresh",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "works; says Sideloader not present"
+  },
+  {
+   "name": "50_clear_acc",
+   "cmd": "asset.apply",
+   "args": {
+    "target": "accessory",
+    "id": "none",
+    "slot": 3
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "cleared"
+  },
+  {
+   "name": "60_deps_card_modded",
+   "cmd": "deps.card",
+   "args": {
+    "path": "cards/acc-textures20.png"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "lists the mods the card needs (moreAccessories, materialeditor ...) as missing"
+  },
+  {
+   "name": "61_save_card",
+   "cmd": "card.save",
+   "args": {
+    "path": "cards/nomods.png",
+    "overwrite": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "saved"
+  },
+  {
+   "name": "62_load_modded_card",
+   "cmd": "card.load",
+   "args": {
+    "path": "cards/acc-textures20.png"
+   },
+   "timeout": 120,
+   "images": false,
+   "expect": "loads; warns or lists what could not be restored"
+  },
+  {
+   "name": "63_status_after",
+   "cmd": "maker.status",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "still ready"
+  },
+  {
+   "name": "64_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:upper"
+    ],
+    "width": 384,
+    "height": 384
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "renders"
+  },
+  {
+   "name": "99_log",
+   "cmd": "sys.log",
+   "args": {
+    "tail": 200,
+    "contains": "WARN"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "warnings are readable, no unhandled exceptions"
+  }
+ ]
+}

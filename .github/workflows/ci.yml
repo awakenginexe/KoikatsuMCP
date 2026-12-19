@@ -1,0 +1,95 @@
+name: CI
+
+# Builds and tests everything that does not need the game. The BepInEx plugin compiles against
+# assemblies from an installed copy of Koikatsu, which are not available here; its Unity-free
+# sources are still compiled and exercised through the test project.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Check version consistency
+        run: python -I tools/check_version.py
+
+      - name: Check the generated parameter registry
+        run: python -I tools/gen_params.py --check
+
+      - name: Self-test the card dependency reader
+        run: python -I tools/card_deps.py --selftest
+
+      - name: Restore
+        run: |
+          dotnet restore tests/KoikatuMakerMCP.Tests
+          dotnet restore src/KoikatuMakerMCP.Cli
+
+      - name: Build
+        run: |
+          dotnet build tests/KoikatuMakerMCP.Tests -c Release --no-restore
+          dotnet build src/KoikatuMakerMCP.Cli -c Release --no-restore
+
+      - name: Offline tests
+        run: dotnet test tests/KoikatuMakerMCP.Tests -c Release --no-build
+
+      - name: Publish the server as packaged for release
+        run: dotnet publish src/KoikatuMakerMCP.Server -c Release -p:ContinuousIntegrationBuild=true -p:DebugType=None -o "${{ runner.temp }}/server"
+
+      - name: Validate the published server
+        shell: bash
+        env:
+          SERVER_DIR: ${{ runner.temp }}/server
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          root = Path(os.environ["SERVER_DIR"])
+          version = re.search(r"<Version>([^<]+)</Version>", Path("Directory.Build.props").read_text()).group(1)
+          local_path = re.compile(rb"(?i)(?:[a-z]:[\\/]+(?:users|documents and settings)[\\/]+|/home/)")
+          problems = []
+          for required in ("KoikatuMakerMCP.Server.dll", "KoikatuMakerMCP.Server.exe", "KoikatuMakerMCP.Client.dll", "KoikatuMakerMCP.Server.runtimeconfig.json"):
+              if not (root / required).is_file():
+                  problems.append(f"missing {required}")
+          deps = root / "KoikatuMakerMCP.Server.deps.json"
+          if not deps.is_file() or f'"KoikatuMakerMCP.Server/{version}"'.encode() not in deps.read_bytes():
+              problems.append(f"KoikatuMakerMCP.Server.deps.json does not declare version {version}")
+          for path in sorted(p for p in root.rglob("*") if p.is_file()):
+              rel = path.relative_to(root).as_posix()
+              if path.suffix.lower() in (".pdb", ".log"):
+                  problems.append(f"{rel}: debug or log file")
+                  continue
+              data = path.read_bytes()
+              if any(local_path.search(sample) for sample in (data, data[::2], data[1::2])):
+                  problems.append(f"{rel}: contains a local user path")
+          for problem in problems:
+              print(f"error: {problem}", file=sys.stderr)
+          if problems:
+              sys.exit(1)
+          print(f"published server {version} is clean")
+          PY

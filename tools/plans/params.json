@@ -1,0 +1,584 @@
+{
+ "module": "params",
+ "steps": [
+  {
+   "name": "01_status",
+   "cmd": "maker.status",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "ready=true"
+  },
+  {
+   "name": "02_get_all",
+   "cmd": "chara.get",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "count=195 values; slider_unlocker true/false matches the install; face.head.width=0.5, face.mouth.position_y=0, body.tattoo1.color=#00000000"
+  },
+  {
+   "name": "03_get_group",
+   "cmd": "chara.get",
+   "args": {
+    "groups": [
+     "face.eye"
+    ],
+    "keys": [
+     "body.breast.size"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "only face.eye.* rows plus body.breast.size"
+  },
+  {
+   "name": "04_card_base",
+   "cmd": "card.save",
+   "args": {
+    "path": "params/base.png",
+    "overwrite": true
+   },
+   "timeout": 90,
+   "images": false,
+   "expect": "saved base card"
+  },
+  {
+   "name": "05_shot_before",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:full",
+     "front:face",
+     "front:eyes",
+     "left:face"
+    ],
+    "layout": "grid",
+    "width": 320,
+    "height": 427
+   },
+   "timeout": 90,
+   "images": true,
+   "expect": "baseline grid of the default character"
+  },
+  {
+   "name": "10_dry_run",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.width": 0.8,
+     "face.iris_l.color": "#3A7BD5"
+    },
+    "dry_run": true
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "dry_run=true, changes with old/new, nothing changed (verified in step 11)"
+  },
+  {
+   "name": "11_get_after_dry",
+   "cmd": "chara.get",
+   "args": {
+    "keys": [
+     "face.eye.width",
+     "face.iris_l.color"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "unchanged: face.eye.width old value, iris colour old value"
+  },
+  {
+   "name": "12_set_eyes",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.width": 0.8,
+     "face.eye.height": 0.7,
+     "face.eye.tilt": 0.65,
+     "face.iris_l.color": "#3A7BD5",
+     "face.iris_r.color": "#3A7BD5",
+     "face.eye.iris_width": 0.6,
+     "face.eye.eyeline_color": "#201010",
+     "face.eye.white_color": "#F2F2F2"
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "changes with old/new per key; no clamped flags; iris turns blue after a frame"
+  },
+  {
+   "name": "13_set_head_face",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.head.width": 0.35,
+     "face.jaw.chin_width": 0.3,
+     "face.cheek.height": 0.6,
+     "face.nose.tip_height": 0.4,
+     "face.mouth.width": 0.6,
+     "face.mouth.lip_gloss": 0.8,
+     "face.ear.size": 0.3
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "changes reported; face visibly narrower; mouth keys carry the mouth_mask warning only if the mask is on"
+  },
+  {
+   "name": "14_set_makeup",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.makeup.lip_color": "#C02050CC",
+     "face.makeup.cheek_color": "#FF808099",
+     "face.mole.color": "#301810FF",
+     "face.mole.x": 0.4,
+     "face.mole.y": 0.3,
+     "face.mole.size": 0.6
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "colours applied; lip and blush need their ids non-zero to be visible; warnings list coordinate makeup if the outfit has it"
+  },
+  {
+   "name": "15_set_ids",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.style": 1,
+     "face.nose.style": 1,
+     "face.eye.eyeline_up_id": 1,
+     "face.makeup.lip_id": 1,
+     "face.makeup.cheek_id": 1,
+     "face.mole.id": 1,
+     "face.skin.detail_id": 1
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "ok if vanilla id 1 exists in each category; otherwise BAD_ARGS naming the key and the first valid ids (record them)"
+  },
+  {
+   "name": "16_set_body",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.overall.height": 0.7,
+     "body.breast.size": 0.8,
+     "body.breast.height": 0.6,
+     "body.torso.waist_width": 0.35,
+     "body.hip.upper_width": 0.6,
+     "body.leg.thigh_upper_width": 0.6,
+     "body.arm.upper_arm_width": 0.4,
+     "body.breast.softness": 0.7,
+     "body.breast.weight": 0.4
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "changes reported; body proportions change after a frame"
+  },
+  {
+   "name": "17_set_skin",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.skin.color": "#F4D6C4",
+     "body.skin.color2": "#F0B0A0",
+     "body.skin.gloss": 0.6,
+     "body.skin.detail_power": 0.5,
+     "body.nail.color": "#E05070",
+     "body.nail.gloss": 0.8,
+     "body.sunburn.color": "#D0A080FF",
+     "body.underhair.color": "#201810"
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "face and body skin colour change together; nails recoloured"
+  },
+  {
+   "name": "18_set_tattoo",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.tattoo1.id": 1,
+     "body.tattoo1.color": "#101010FF",
+     "body.tattoo1.layout_id": 1,
+     "body.tattoo1.x": 0.5,
+     "body.tattoo1.size": 0.5
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "tattoo appears if ids exist; x/size applied AFTER the layout preset; side_effects lists y/rotation reset by the preset"
+  },
+  {
+   "name": "19_undo",
+   "cmd": "history.undo",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "Undoes step 18: tattoo1 id/colour/layout back to 0 / #00000000 / 0 and x,y,rotation,size back to the values before step 18"
+  },
+  {
+   "name": "19b_get_tattoo",
+   "cmd": "chara.get",
+   "args": {
+    "groups": [
+     "body.tattoo"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "if 19 ran: all tattoo rows at their step-17 values (id 0, layout 0, x/y/rotation/size 0.5); else the step-18 values"
+  },
+  {
+   "name": "20_shot_after",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:full",
+     "front:face",
+     "front:eyes",
+     "left:face"
+    ],
+    "layout": "grid",
+    "width": 320,
+    "height": 427
+   },
+   "timeout": 90,
+   "images": true,
+   "expect": "clear differences from 05: blue eyes, narrower face, bigger bust, paler skin (tattoo only if step 19 was skipped)"
+  },
+  {
+   "name": "30_invalid_unknown_key",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.widht": 0.5
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "BAD_ARGS, message names face.eye.widht, hint suggests face.eye.width"
+  },
+  {
+   "name": "31_invalid_range",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.mouth.lip_gloss": 1.5
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "BAD_ARGS naming face.mouth.lip_gloss and 0..1 (non-unlockable row)"
+  },
+  {
+   "name": "32_invalid_colour",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.iris_l.color": "blue"
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "BAD_ARGS naming the key and the colour formats"
+  },
+  {
+   "name": "33_invalid_enum",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.in_front": 7
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "BAD_ARGS listing 0=..,1=..,2=.."
+  },
+  {
+   "name": "34_invalid_asset",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.brow.style": 99999
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "BAD_ARGS: id 99999 does not exist in list category, first valid ids listed"
+  },
+  {
+   "name": "35_invalid_mixed_atomic",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.width": 0.123,
+     "face.mouth.double_tooth": "yes"
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "BAD_ARGS for double_tooth; face.eye.width must NOT have changed (check step 36)"
+  },
+  {
+   "name": "36_get_atomic",
+   "cmd": "chara.get",
+   "args": {
+    "keys": [
+     "face.eye.width"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "still 0.8 from step 12, not 0.123"
+  },
+  {
+   "name": "37_invalid_unknown_group",
+   "cmd": "chara.get",
+   "args": {
+    "groups": [
+     "faces"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "BAD_ARGS listing the known groups"
+  },
+  {
+   "name": "40_unlocker_extreme_high",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.head.width": 2.0,
+     "face.eye.height": -1.0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "OK with SliderUnlocker (clamped absent, character distorted); BAD_ARGS naming SliderUnlocker without it"
+  },
+  {
+   "name": "41_unlocker_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 320,
+    "height": 427
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "extreme but not broken (no collapsed mesh)"
+  },
+  {
+   "name": "42_unlocker_out_of_scale",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.breast.size": -0.5
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "BAD_ARGS in every case: below the scale-safe limit -0.17"
+  },
+  {
+   "name": "43_unlocker_blacklisted",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "body.hip.lower_width": 1.2
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "BAD_ARGS even with SliderUnlocker (Maker blacklists this slider)"
+  },
+  {
+   "name": "44_unlocker_restore",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.head.width": 0.35,
+     "face.eye.height": 0.7
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "back to step 12/13 values"
+  },
+  {
+   "name": "50_card_save",
+   "cmd": "card.save",
+   "args": {
+    "path": "params/edited.png",
+    "overwrite": true
+   },
+   "timeout": 90,
+   "images": false,
+   "expect": "saved edited card"
+  },
+  {
+   "name": "51_change_after_save",
+   "cmd": "chara.set",
+   "args": {
+    "values": {
+     "face.eye.width": 0.2,
+     "body.breast.size": 0.2,
+     "body.skin.color": "#704030"
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "changed; characterised by the next step"
+  },
+  {
+   "name": "52_card_load",
+   "cmd": "card.load",
+   "args": {
+    "path": "params/edited.png"
+   },
+   "timeout": 120,
+   "images": false,
+   "expect": "edited card loaded back"
+  },
+  {
+   "name": "53_get_roundtrip",
+   "cmd": "chara.get",
+   "args": {
+    "keys": [
+     "face.eye.width",
+     "body.breast.size",
+     "body.skin.color",
+     "face.iris_l.color",
+     "face.head.width",
+     "body.tattoo1.layout_id"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "values equal the step 12-17 values (eye width 0.8, bust 0.8, skin #F4D6C4FF, iris colour #3A7BD5FF, head width 0.35): card save/load round trip"
+  },
+  {
+   "name": "60_reset_group",
+   "cmd": "chara.reset",
+   "args": {
+    "groups": [
+     "face.eye"
+    ]
+   },
+   "timeout": 90,
+   "images": false,
+   "expect": "changes list only rows that differed; face.eye.* equal registry defaults afterwards; iris colours #000000FF"
+  },
+  {
+   "name": "61_get_reset",
+   "cmd": "chara.get",
+   "args": {
+    "groups": [
+     "face.eye"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "defaults: iris_width 0.9, in_front 0, eyeline_color #FFFFFFFF"
+  },
+  {
+   "name": "62_reset_requires_scope",
+   "cmd": "chara.reset",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "BAD_ARGS: needs keys and/or groups"
+  },
+  {
+   "name": "63_reset_all",
+   "cmd": "chara.reset",
+   "args": {
+    "groups": [
+     "face",
+     "body"
+    ]
+   },
+   "timeout": 180,
+   "images": false,
+   "expect": "everything back to defaults; shot in the next step looks like step 05"
+  },
+  {
+   "name": "64_shot_reset",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:full",
+     "front:face",
+     "front:eyes",
+     "left:face"
+    ],
+    "layout": "grid",
+    "width": 320,
+    "height": 427
+   },
+   "timeout": 90,
+   "images": true,
+   "expect": "matches step 05 closely"
+  },
+  {
+   "name": "70_sweep_eyes",
+   "cmd": "param.sweep",
+   "args": {
+    "groups": [
+     "face.eye"
+    ],
+    "size": 96,
+    "limit": 12
+   },
+   "timeout": 180,
+   "images": false,
+   "expect": "rows with diff_low/diff_high/visible; noise_by_view small; width/height/position rows visible=true; next_offset present"
+  },
+  {
+   "name": "71_sweep_breast",
+   "cmd": "param.sweep",
+   "args": {
+    "groups": [
+     "body.breast"
+    ],
+    "size": 96,
+    "limit": 12
+   },
+   "timeout": 180,
+   "images": false,
+   "expect": "breast.size visible=true from front:upper; values restored afterwards (verify with chara.get)"
+  },
+  {
+   "name": "72_get_after_sweep",
+   "cmd": "chara.get",
+   "args": {
+    "groups": [
+     "face.eye",
+     "body.breast"
+    ]
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "equal to the defaults from step 63: the sweep restored everything"
+  },
+  {
+   "name": "99_log",
+   "cmd": "sys.log",
+   "args": {
+    "tail": 200
+   },
+   "timeout": 30,
+   "images": false,
+   "expect": "no exceptions from chara./param. commands"
+  }
+ ]
+}

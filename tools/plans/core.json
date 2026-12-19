@@ -1,0 +1,419 @@
+{
+ "module": "core",
+ "steps": [
+  {
+   "name": "01_status",
+   "cmd": "maker.status",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "ready=true, sex female"
+  },
+  {
+   "name": "02_shape_face_defaults",
+   "cmd": "chara.shape",
+   "args": {
+    "part": "face"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "52 values, record defaults of idx 0/9/34"
+  },
+  {
+   "name": "03_shape_body_defaults",
+   "cmd": "chara.shape",
+   "args": {
+    "part": "body"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "44 values, record idx0"
+  },
+  {
+   "name": "04_card_base",
+   "cmd": "card.save",
+   "args": {
+    "path": "core/base.png",
+    "overwrite": true
+   },
+   "timeout": 90,
+   "images": false,
+   "expect": "saved; extendedDataIds listed"
+  },
+  {
+   "name": "10_full",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front"
+    ],
+    "width": 512,
+    "height": 683
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "full body fills ~85% of height, no floor plate, face visible, feet near bottom"
+  },
+  {
+   "name": "11_focus_grid",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:upper",
+     "front:head",
+     "front:face",
+     "front:eyes"
+    ],
+    "layout": "grid",
+    "width": 384,
+    "height": 384
+   },
+   "timeout": 90,
+   "images": true,
+   "expect": "2x2 grid; upper=head to hips; head=hair+face; face=face fills frame; eyes=both eyes centred, no floor plate"
+  },
+  {
+   "name": "12_angle_grid",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front",
+     "three_quarter_right",
+     "right",
+     "back",
+     "left",
+     "three_quarter_left"
+    ],
+    "layout": "grid",
+    "width": 288,
+    "height": 384
+   },
+   "timeout": 120,
+   "images": true,
+   "expect": "3x2 grid, same scale in every tile; right view = camera on the character's right side"
+  },
+  {
+   "name": "13_look_neutral",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:upper"
+    ],
+    "look": "neutral",
+    "width": 384,
+    "height": 384
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "ungraded colours (compare jacket blue with game look)"
+  },
+  {
+   "name": "14_transparent",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:upper"
+    ],
+    "background": "transparent",
+    "width": 384,
+    "height": 384
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "PNG with alpha, clean edges"
+  },
+  {
+   "name": "15_supersample_big",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front"
+    ],
+    "width": 1024,
+    "height": 1365,
+    "supersample": 2
+   },
+   "timeout": 180,
+   "images": true,
+   "expect": "sharp 1024x1365; timing"
+  },
+  {
+   "name": "16_pitch_zoom",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     {
+      "yaw": 20,
+      "pitch": -15,
+      "focus": "head",
+      "zoom": 1.2
+     }
+    ],
+    "width": 384,
+    "height": 384
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "object view accepted: slightly from the right and above"
+  },
+  {
+   "name": "20_eye_h_base",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 384,
+    "height": 384
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "baseline face"
+  },
+  {
+   "name": "21_eye_h_min",
+   "cmd": "chara.shape",
+   "args": {
+    "part": "face",
+    "set": {
+     "34": -1.0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=1"
+  },
+  {
+   "name": "22_eye_h_min_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 384,
+    "height": 384
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "eyes visibly SHORTER than baseline in the same framing"
+  },
+  {
+   "name": "23_eye_h_max",
+   "cmd": "chara.shape",
+   "args": {
+    "part": "face",
+    "set": {
+     "34": 2.0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=1"
+  },
+  {
+   "name": "24_eye_h_max_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 384,
+    "height": 384
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "eyes visibly TALLER than baseline in the same framing"
+  },
+  {
+   "name": "25_face_w",
+   "cmd": "chara.shape",
+   "args": {
+    "part": "face",
+    "set": {
+     "34": 0.5,
+     "0": 1.8,
+     "9": 1.8
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=3"
+  },
+  {
+   "name": "26_face_w_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front:face"
+    ],
+    "width": 384,
+    "height": 384
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "head/chin visibly WIDER than baseline, framing unchanged"
+  },
+  {
+   "name": "27_restore_card",
+   "cmd": "card.load",
+   "args": {
+    "path": "core/base.png"
+   },
+   "timeout": 90,
+   "images": false,
+   "expect": "loaded; extendedDataIds same as base save"
+  },
+  {
+   "name": "28_face_after_restore",
+   "cmd": "chara.shape",
+   "args": {
+    "part": "face"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "idx 0/9/34 equal to step 02 defaults"
+  },
+  {
+   "name": "30_height_min",
+   "cmd": "chara.shape",
+   "args": {
+    "part": "body",
+    "set": {
+     "0": -1.0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=1"
+  },
+  {
+   "name": "31_height_min_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front"
+    ],
+    "width": 512,
+    "height": 683
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "character visibly SMALLER than step 10 in the same fixed frame"
+  },
+  {
+   "name": "32_height_max",
+   "cmd": "chara.shape",
+   "args": {
+    "part": "body",
+    "set": {
+     "0": 2.0
+    }
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "applied=1"
+  },
+  {
+   "name": "33_height_max_shot",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front"
+    ],
+    "width": 512,
+    "height": 683
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "character visibly TALLER (frame grows only if she exceeds it)"
+  },
+  {
+   "name": "34_restore_card",
+   "cmd": "card.load",
+   "args": {
+    "path": "core/base.png"
+   },
+   "timeout": 90,
+   "images": false,
+   "expect": "loaded"
+  },
+  {
+   "name": "35_body_after_restore",
+   "cmd": "chara.shape",
+   "args": {
+    "part": "body"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "idx0 equals step 03 default"
+  },
+  {
+   "name": "36_shot_after_restore",
+   "cmd": "capture.shot",
+   "args": {
+    "views": [
+     "front"
+    ],
+    "width": 512,
+    "height": 683
+   },
+   "timeout": 60,
+   "images": true,
+   "expect": "identical to step 10 within rendering noise"
+  },
+  {
+   "name": "40_camera_set",
+   "cmd": "camera.set",
+   "args": {
+    "view": "left",
+    "focus": "face"
+   },
+   "timeout": 60,
+   "images": false,
+   "expect": "pose returned"
+  },
+  {
+   "name": "41_camera_get",
+   "cmd": "camera.get",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "rotation yaw ~90 or -90 consistent with left, distance matches"
+  },
+  {
+   "name": "42_save_thumbs",
+   "cmd": "card.save",
+   "args": {
+    "path": "core/thumbs.png",
+    "overwrite": true
+   },
+   "timeout": 90,
+   "images": false,
+   "expect": "saved; open file and the embedded face thumbnail offline (tools/card_thumbs.py)"
+  },
+  {
+   "name": "43_camera_after_save",
+   "cmd": "camera.get",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "same pose as step 41: card.save restores the camera"
+  },
+  {
+   "name": "50_bounds",
+   "cmd": "probe.bounds",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "floor plate listed outside the character; baked bounds present"
+  },
+  {
+   "name": "51_scene",
+   "cmd": "probe.scene",
+   "args": {},
+   "timeout": 60,
+   "images": false,
+   "expect": "no new cameras/lights"
+  }
+ ]
+}

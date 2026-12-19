@@ -1,0 +1,19 @@
+<Project>
+  <!-- Optional per-machine overrides (git-ignored): set KoikatuDir here. -->
+  <Import Project="$(MSBuildThisFileDirectory)local.props" Condition="Exists('$(MSBuildThisFileDirectory)local.props')" />
+
+  <PropertyGroup>
+    <!-- Game install used for compile-time references only. Nothing from it is copied or committed. -->
+    <KoikatuDir Condition="'$(KoikatuDir)' == '' And '$(KOIKATU_DIR)' != ''">$(KOIKATU_DIR)</KoikatuDir>
+    <LangVersion>latest</LangVersion>
+    <Version>0.3.0</Version>
+    <Deterministic>true</Deterministic>
+    <!-- Keep the informational version to the plain release number. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <!-- Release packaging (tools/package.ps1) sets ContinuousIntegrationBuild so no local source paths reach the binaries. -->
+  <PropertyGroup Condition="'$(ContinuousIntegrationBuild)' == 'true'">
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=/_/</PathMap>
+  </PropertyGroup>
+</Project>
